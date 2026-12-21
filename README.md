@@ -66,7 +66,6 @@ SC Tools 3.0 checks this repository automatically on startup (and on demand in *
 
 - **Star Citizen Wiki API** ([api.star-citizen.wiki](https://api.star-citizen.wiki)) — Ship data, stock loadouts, recipes, Wikelo trades, and crafting quality curves.
 - **UEX** ([uexcorp.space](https://uexcorp.space)) — Commodity prices, trade routes, and in-game ship purchase/rental prices.
-- **Smart Citizen** (Osiris DevWorks, LLC, [Apache-2.0](https://github.com/Osiris-DevWorks/smart-citizen)) — Mining Overlay fast digit-reading method, glyphs, and unit guard.
 - **HangarXPLOR & FleetYards** — JSON import format compatibility only (no code from either project is used).
 - **Fonts** — `OpenDyslexic`, `Atkinson Hyperlegible`, and `Lexend`, bundled privately in `fonts/` under the **SIL Open Font License 1.1**.
 
