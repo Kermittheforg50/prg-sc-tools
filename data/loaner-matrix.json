@@ -1,0 +1,518 @@
+{
+ "_help": "RSI Loaner Ship Matrix, typed in by hand from the RSI Knowledge Base. SC Tools uses it ONLY to list extra ships (Loaner) that come with a ship you own; it never decides whether a ship is flight ready. row: the matrix's own text; ships / prefix: which owned ships the row means; requires / unless: text that must (or must not) be in the pledge or ship name (the w/ C8X rows); extras: the loaners as the matrix names them.",
+ "source": "RSI Knowledge Base: Loaner Ship Matrix, https://support.robertsspaceindustries.com/hc/en-us/articles/360003093114-Loaner-Ship-Matrix",
+ "updated": "2026-11-12",
+ "gameVersion": "4.10.3-live.13165946",
+ "typedIn": "2026-12-15",
+ "rows": [
+  {
+   "row": "600i Explorer and Executive",
+   "ships": [
+    "600i Explorer",
+    "600i Executive Edition",
+    "600i Executive"
+   ],
+   "extras": [
+    "Cyclone"
+   ]
+  },
+  {
+   "row": "890 Jump",
+   "ships": [
+    "890 Jump"
+   ],
+   "extras": [
+    "85X"
+   ]
+  },
+  {
+   "row": "Arrastra",
+   "ships": [
+    "Arrastra"
+   ],
+   "extras": [
+    "MOLE",
+    "Arrow"
+   ]
+  },
+  {
+   "row": "Carrack / Carrack Expedition",
+   "ships": [
+    "Carrack",
+    "Carrack Expedition"
+   ],
+   "unless": "C8X",
+   "extras": [
+    "C8 Pisces",
+    "URSA Rover"
+   ]
+  },
+  {
+   "row": "Carrack w/ C8X / Carrack Expedition w/C8X",
+   "ships": [
+    "Carrack",
+    "Carrack Expedition",
+    "Carrack w/ C8X",
+    "Carrack Expedition w/ C8X"
+   ],
+   "requires": "C8X",
+   "extras": [
+    "C8X Pisces Expedition",
+    "URSA Rover"
+   ]
+  },
+  {
+   "row": "Centurion",
+   "ships": [
+    "Centurion"
+   ],
+   "extras": [
+    "Mustang Alpha"
+   ]
+  },
+  {
+   "row": "Constellation Andromeda",
+   "ships": [
+    "Constellation Mk IV Andromeda",
+    "Constellation Andromeda"
+   ],
+   "extras": [
+    "P-52 Merlin"
+   ]
+  },
+  {
+   "row": "Constellation Aquila",
+   "ships": [
+    "Constellation Mk IV Aquila",
+    "Constellation Aquila"
+   ],
+   "extras": [
+    "P-52 Merlin",
+    "URSA Rover"
+   ]
+  },
+  {
+   "row": "Constellation Phoenix",
+   "ships": [
+    "Constellation Mk IV Phoenix",
+    "Constellation Phoenix"
+   ],
+   "extras": [
+    "P-72 Archimedes",
+    "Lynx Rover"
+   ]
+  },
+  {
+   "row": "Constellation Phoenix Emerald",
+   "ships": [
+    "Constellation Phoenix Emerald"
+   ],
+   "extras": [
+    "P-72 Archimedes",
+    "Lynx Rover"
+   ]
+  },
+  {
+   "row": "Crucible",
+   "ships": [
+    "Crucible"
+   ],
+   "extras": [
+    "Constellation Andromeda"
+   ]
+  },
+  {
+   "row": "CSV-SM",
+   "ships": [
+    "CSV-SM"
+   ],
+   "extras": [
+    "Mustang Alpha"
+   ]
+  },
+  {
+   "row": "Cyclone Variants",
+   "prefix": [
+    "Cyclone"
+   ],
+   "extras": [
+    "Mustang Alpha"
+   ]
+  },
+  {
+   "row": "Dragonfly",
+   "prefix": [
+    "Dragonfly"
+   ],
+   "extras": [
+    "Mustang Alpha"
+   ]
+  },
+  {
+   "row": "E1 Spirit",
+   "ships": [
+    "E1 Spirit"
+   ],
+   "extras": [
+    "A1 Spirit"
+   ]
+  },
+  {
+   "row": "Endeavor",
+   "prefix": [
+    "Endeavor"
+   ],
+   "extras": [
+    "Starfarer",
+    "Cutlass Red"
+   ]
+  },
+  {
+   "row": "Expanse",
+   "ships": [
+    "Expanse"
+   ],
+   "extras": [
+    "Prospector",
+    "Reliant Kore"
+   ]
+  },
+  {
+   "row": "Fury Variants",
+   "prefix": [
+    "Fury"
+   ],
+   "extras": [
+    "Mustang Alpha"
+   ]
+  },
+  {
+   "row": "G12 Variants",
+   "prefix": [
+    "G12"
+   ],
+   "extras": [
+    "Lynx"
+   ]
+  },
+  {
+   "row": "Genesis Starliner",
+   "ships": [
+    "Genesis Starliner",
+    "Genesis"
+   ],
+   "extras": [
+    "Hercules C2"
+   ]
+  },
+  {
+   "row": "Hull D, E",
+   "ships": [
+    "Hull D",
+    "Hull E"
+   ],
+   "extras": [
+    "Hull C",
+    "Hercules C2"
+   ]
+  },
+  {
+   "row": "Idris-M & P",
+   "ships": [
+    "Idris-M",
+    "Idris-P"
+   ],
+   "extras": [
+    "F7C-M Super Hornet",
+    "MPUV Passenger"
+   ]
+  },
+  {
+   "row": "Javelin",
+   "ships": [
+    "Javelin"
+   ],
+   "extras": [
+    "Idris-P",
+    "MPUV Cargo"
+   ]
+  },
+  {
+   "row": "Kraken",
+   "ships": [
+    "Kraken"
+   ],
+   "extras": [
+    "Polaris",
+    "Ironclad Assault",
+    "Buccaneer"
+   ]
+  },
+  {
+   "row": "Kraken Privateer",
+   "ships": [
+    "Kraken Privateer"
+   ],
+   "extras": [
+    "Polaris",
+    "Ironclad",
+    "Buccaneer"
+   ]
+  },
+  {
+   "row": "Legionnaire",
+   "ships": [
+    "Legionnaire"
+   ],
+   "extras": [
+    "Vanguard Hoplite"
+   ]
+  },
+  {
+   "row": "Lynx",
+   "ships": [
+    "Lynx"
+   ],
+   "extras": [
+    "Mustang Alpha"
+   ]
+  },
+  {
+   "row": "Mantis",
+   "ships": [
+    "Mantis"
+   ],
+   "extras": [
+    "Guardian QI"
+   ]
+  },
+  {
+   "row": "Merchantman",
+   "ships": [
+    "Merchantman",
+    "Banu Merchantman"
+   ],
+   "extras": [
+    "Hull C",
+    "Defender",
+    "Hercules C2"
+   ]
+  },
+  {
+   "row": "MPUV-Tractor",
+   "ships": [
+    "MPUV-Tractor",
+    "MPUV Tractor"
+   ],
+   "extras": [
+    "Mustang Alpha"
+   ]
+  },
+  {
+   "row": "MXC",
+   "ships": [
+    "MXC"
+   ],
+   "extras": [
+    "Mustang Alpha"
+   ]
+  },
+  {
+   "row": "Mule",
+   "ships": [
+    "Mule"
+   ],
+   "extras": [
+    "Mustang Alpha"
+   ]
+  },
+  {
+   "row": "Nautilus",
+   "ships": [
+    "Nautilus"
+   ],
+   "extras": [
+    "Polaris",
+    "Avenger Titan"
+   ]
+  },
+  {
+   "row": "Nova",
+   "ships": [
+    "Nova"
+   ],
+   "extras": [
+    "Mustang Alpha"
+   ]
+  },
+  {
+   "row": "Nox",
+   "prefix": [
+    "Nox"
+   ],
+   "extras": [
+    "Mustang Alpha"
+   ]
+  },
+  {
+   "row": "Odin",
+   "ships": [
+    "Odin"
+   ],
+   "extras": [
+    "Idris-P"
+   ]
+  },
+  {
+   "row": "Odyssey",
+   "ships": [
+    "Odyssey"
+   ],
+   "extras": [
+    "Carrack",
+    "Reliant Kore"
+   ]
+  },
+  {
+   "row": "Orion",
+   "ships": [
+    "Orion"
+   ],
+   "extras": [
+    "MOLE"
+   ]
+  },
+  {
+   "row": "Pioneer",
+   "ships": [
+    "Pioneer"
+   ],
+   "extras": [
+    "Caterpillar",
+    "Nomad"
+   ]
+  },
+  {
+   "row": "Pitbull",
+   "ships": [
+    "Pitbull"
+   ],
+   "extras": [
+    "Mustang Alpha"
+   ]
+  },
+  {
+   "row": "Pulse (+ LX)",
+   "ships": [
+    "Pulse",
+    "Pulse LX"
+   ],
+   "extras": [
+    "Mustang Alpha"
+   ]
+  },
+  {
+   "row": "Ranger CV",
+   "ships": [
+    "Ranger CV"
+   ],
+   "extras": [
+    "Cyclone"
+   ]
+  },
+  {
+   "row": "Ranger RC",
+   "ships": [
+    "Ranger RC"
+   ],
+   "extras": [
+    "Cyclone RC"
+   ]
+  },
+  {
+   "row": "Ranger TR",
+   "ships": [
+    "Ranger TR"
+   ],
+   "extras": [
+    "Cyclone TR"
+   ]
+  },
+  {
+   "row": "SRV",
+   "ships": [
+    "SRV"
+   ],
+   "extras": [
+    "Mustang Alpha"
+   ]
+  },
+  {
+   "row": "S-65 Stingray",
+   "ships": [
+    "S-65 Stingray",
+    "Stingray"
+   ],
+   "extras": [
+    "Starfarer"
+   ]
+  },
+  {
+   "row": "Storm Variants",
+   "prefix": [
+    "Storm"
+   ],
+   "extras": [
+    "Mustang Alpha"
+   ]
+  },
+  {
+   "row": "STV",
+   "ships": [
+    "STV"
+   ],
+   "extras": [
+    "Mustang Alpha"
+   ]
+  },
+  {
+   "row": "UTV",
+   "ships": [
+    "UTV"
+   ],
+   "extras": [
+    "Mustang Alpha"
+   ]
+  },
+  {
+   "row": "Vulcan",
+   "ships": [
+    "Vulcan"
+   ],
+   "extras": [
+    "Starfarer"
+   ]
+  },
+  {
+   "row": "X1 (+ Velocity, Force)",
+   "ships": [
+    "X1",
+    "X1 Base",
+    "X1 Velocity",
+    "X1 Force"
+   ],
+   "extras": [
+    "Mustang Alpha"
+   ]
+  },
+  {
+   "row": "Zeus Mk II MR",
+   "ships": [
+    "Zeus Mk II MR"
+   ],
+   "extras": [
+    "Zeus Mk II ES"
+   ]
+  }
+ ]
+}

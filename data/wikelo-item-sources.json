@@ -1,0 +1,172 @@
+{
+ "_about": {
+  "source": "starcitizen.tools (the Star Citizen Wiki), item pages: lead, Acquisition and Harvest locations sections",
+  "license": "Text adapted from starcitizen.tools, licensed CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). This file is shared under the same license. Each entry links its page.",
+  "saved": "2026-12-14",
+  "notes": "Hand-checked. Keyed by item uuid (Star Citizen Wiki API). short = one-line summary, text = the wiki wording with references and links removed, page = the wiki page it comes from. Only items whose page says where or how to get them are listed."
+ },
+ "items": {
+  "c92273b0-2d7f-41b3-9fdd-af07e190a0f3": {
+   "name": "Ace Interceptor Helmet",
+   "short": "Loot: armor loot boxes around PAF sites, or an Ace Pilot body",
+   "text": "This item is not purchasable at in-game shops, but can be found in armor loot boxes around PAF sites or can also be looted from an Ace Pilot corpse.",
+   "page": "https://starcitizen.tools/Ace_Interceptor_Helmet"
+  },
+  "60a09784-0e4c-40f3-945e-daba453f81c8": {
+   "name": "ASD Secure Drive",
+   "short": "Reward from investigation contracts in the ASD Onyx Facility (Jorrit dossier)",
+   "text": "The ASD Secure Drive is a reward obtained from investigation contracts that take place in the ASD Onyx Facility. Rewarded to your home location for completing: Jorrit dossier: Updated Power Usage Data, Jorrit dossier: Updated Energy Anomaly Data, Jorrit dossier: Updated Security Data, Jorrit dossier: Updated Seismic Data.",
+   "page": "https://starcitizen.tools/ASD_Secure_Drive"
+  },
+  "0b83f4b2-1d15-4843-aa94-29f2b40a5cbe": {
+   "name": "Carinite",
+   "short": "Mined on Aberdeen and Daymar, in caves opened by the Hathor orbital laser platforms",
+   "text": "Carinite is a deep-red-colored harvestable mineral found only on Aberdeen and Daymar. Harvest locations: Stanton, Aberdeen and Daymar, caves exposed by the Hathor orbital laser platforms.",
+   "page": "https://starcitizen.tools/Carinite"
+  },
+  "9904aaa2-9a13-48d2-a48d-7494e60d012f": {
+   "name": "Carinite (Pure)",
+   "short": "Hand mined in Hathor Group mines on Aberdeen and Daymar (Align & Mine event, rare)",
+   "text": "Carinite (Pure) is a deep-red-colored harvestable mineral found only in Hathor Group mines on Aberdeen and Daymar via the Align & Mine event. Pure Carinite is hand mineable. Harvest locations: Stanton, Aberdeen and Daymar, caves exposed by the Hathor orbital laser platforms (rare chance of spawning).",
+   "page": "https://starcitizen.tools/Carinite_(Pure)"
+  },
+  "7f2786bf-bf9a-4115-a14c-9fc0506be204": {
+   "name": "DCHS-05 Orbital Positioning Comp-Board",
+   "short": "Ruin Station (Ghost Arena): treasure vault behind the Crypt Keycard door",
+   "text": "In the Ruin Station contested zone (Ghost Arena), board 5 is located in the treasure vault, which is behind an additional door within the Vault. The Crypt Keycard for that door can be printed in the Crypt (printer has a 30 minute cooldown).",
+   "page": "https://starcitizen.tools/DCHS-05_Orbital_Positioning_Comp-Board"
+  },
+  "ea9cdef8-a8c8-444f-8aeb-3f582326cff2": {
+   "name": "Expired Quantanium Fuel Canister",
+   "short": "Cargo A in QV Extraction stations during Seeking Tactical Strike Group contracts",
+   "text": "One Expired Quantanium Fuel Canister can be obtained from Cargo A in QV Extraction stations during Seeking Tactical Strike Group contracts.",
+   "page": "https://starcitizen.tools/Expired_Quantanium_Fuel_Canister"
+  },
+  "d52a4cbb-4791-476d-a104-9f21e8d3f855": {
+   "name": "F55 LMG",
+   "short": "Loot: random loot boxes or NPCs (not sold in shops)",
+   "text": "The weapon is not purchasable at in-game shops and is only available in random loot boxes or from NPCs.",
+   "page": "https://starcitizen.tools/F55_LMG"
+  },
+  "af55f514-d7fd-49fd-89c8-6aee01f25859": {
+   "name": "Fresnel Energy LMG",
+   "short": "ASD Facilities, Site B (Research Atrium main elevator or the shortcut)",
+   "text": "Can be found in the ASD Facilities, in Site B, either from the Research Atrium Main Elevator or through the Shortcut.",
+   "page": "https://starcitizen.tools/Fresnel_Energy_LMG"
+  },
+  "0ce468ad-34a9-46e8-aa1d-71cf6b7b5560": {
+   "name": "Government Cartography Agency Medal (Pristine)",
+   "short": "On the bodies of ace pilots in patrol mercenary contracts",
+   "text": "The medals can be recovered from the bodies of ace pilots that appear during patrol mercenary contracts.",
+   "page": "https://starcitizen.tools/Government_Cartography_Agency_Medal_(Pristine)"
+  },
+  "b3cc386a-6dc4-46fa-bc73-238a27d080f2": {
+   "name": "Large Artifact Fragment (Pristine)",
+   "short": "QV Station warehouse in Nyx; contract loot: Vanduul tech smugglers",
+   "text": "The Large Artifact Fragment (Pristine) is a tradable item found within the Warehouse section of the QV Station in Nyx. Contract lootables: Vanduul tech smugglers.",
+   "page": "https://starcitizen.tools/Large_Artifact_Fragment_(Pristine)"
+  },
+  "0df18692-2cc7-4d9d-af85-95b8a7a45419": {
+   "name": "MG Scrip",
+   "short": "Awarded by the Mercenary Guild for its contracts",
+   "text": "MG Scrip is a scrip currency awarded by the Mercenary Guild for completing their contracts.",
+   "page": "https://starcitizen.tools/MG_Scrip"
+  },
+  "4b697f15-c1e2-4b35-9b79-6bff5db9021b": {
+   "name": "Polaris Bit",
+   "short": "Reward for completing Wikelo contracts",
+   "text": "Polaris Bit is a currency rewarded for completing Wikelo contracts.",
+   "page": "https://starcitizen.tools/Polaris_Bit"
+  },
+  "3836161f-d7a4-4792-b43e-2bdea8294bcc": {
+   "name": "RCMBNT-PWL-1",
+   "short": "Jorrit Dossier: Project Hyperion contracts in the ASD Onyx Facility",
+   "text": "The RCMBNT-PWL-1 is a storage container obtained from the Jorrit Dossier: Project Hyperion contracts that take place in the ASD Onyx Facility.",
+   "page": "https://starcitizen.tools/RCMBNT-PWL-1"
+  },
+  "ea2cddb5-2c04-4e0c-9fa2-76a4748c9398": {
+   "name": "RCMBNT-PWL-2",
+   "short": "Jorrit Dossier: Project Hyperion contracts in the ASD Onyx Facility",
+   "text": "The RCMBNT-PWL-2 is a storage container obtained from the Jorrit Dossier: Project Hyperion contracts that take place in the ASD Onyx Facility.",
+   "page": "https://starcitizen.tools/RCMBNT-PWL-2"
+  },
+  "5eac0c3e-ff6c-46f3-8067-898ad9fd5929": {
+   "name": "RCMBNT-PWL-3",
+   "short": "Jorrit Dossier: Project Hyperion contracts in the ASD Onyx Facility",
+   "text": "The RCMBNT-PWL-3 is a storage container obtained from the Jorrit Dossier: Project Hyperion contracts that take place in the ASD Onyx Facility.",
+   "page": "https://starcitizen.tools/RCMBNT-PWL-3"
+  },
+  "378ddc31-5d39-4511-9d77-48fc052df7b7": {
+   "name": "RCMBNT-RGL-1",
+   "short": "Jorrit Dossier: Project Hyperion contracts in the ASD Onyx Facility",
+   "text": "The RCMBNT-RGL-1 is a storage container obtained from the Jorrit Dossier: Project Hyperion contracts that take place in the ASD Onyx Facility.",
+   "page": "https://starcitizen.tools/RCMBNT-RGL-1"
+  },
+  "2043df43-9347-4e32-90a4-48494e33c08c": {
+   "name": "RCMBNT-RGL-2",
+   "short": "Jorrit Dossier: Project Hyperion contracts in the ASD Onyx Facility",
+   "text": "The RCMBNT-RGL-2 is a storage container obtained from the Jorrit Dossier: Project Hyperion contracts that take place in the ASD Onyx Facility.",
+   "page": "https://starcitizen.tools/RCMBNT-RGL-2"
+  },
+  "4f192f87-ca4a-40e2-9985-1c5bc78da461": {
+   "name": "RCMBNT-RGL-3",
+   "short": "Jorrit Dossier: Project Hyperion contracts in the ASD Onyx Facility",
+   "text": "The RCMBNT-RGL-3 is a storage container obtained from the Jorrit Dossier: Project Hyperion contracts that take place in the ASD Onyx Facility.",
+   "page": "https://starcitizen.tools/RCMBNT-RGL-3"
+  },
+  "817c395c-22a3-4f08-89dc-0c17ca03112c": {
+   "name": "RCMBNT-XTL-1",
+   "short": "Jorrit Dossier: Project Hyperion contracts in the ASD Onyx Facility",
+   "text": "The RCMBNT-XTL-1 is a storage container obtained from the Jorrit Dossier: Project Hyperion contracts that take place in the ASD Onyx Facility.",
+   "page": "https://starcitizen.tools/RCMBNT-XTL-1"
+  },
+  "4d0b2ad9-d49f-4877-896d-84fcb78ddc38": {
+   "name": "RCMBNT-XTL-2",
+   "short": "Jorrit Dossier: Project Hyperion contracts in the ASD Onyx Facility",
+   "text": "The RCMBNT-XTL-2 is a storage container obtained from the Jorrit Dossier: Project Hyperion contracts that take place in the ASD Onyx Facility.",
+   "page": "https://starcitizen.tools/RCMBNT-XTL-2"
+  },
+  "1b4efba7-c395-4c46-b2e5-ebeae4961f24": {
+   "name": "RCMBNT-XTL-3",
+   "short": "Jorrit Dossier: Project Hyperion contracts in the ASD Onyx Facility",
+   "text": "The RCMBNT-XTL-3 is a storage container obtained from the Jorrit Dossier: Project Hyperion contracts that take place in the ASD Onyx Facility.",
+   "page": "https://starcitizen.tools/RCMBNT-XTL-3"
+  },
+  "31033547-e451-44d2-85df-ab16b9d083d9": {
+   "name": "Tundra Kopion Horn",
+   "short": "From Tundra Kopion in the grasslands next to the snowy lowlands of microTech",
+   "text": "Tundra Kopion Horn are horns from the Tundra Kopion, found in the grasslands immediately adjacent to the snow-covered lowlands of microTech.",
+   "page": "https://starcitizen.tools/Tundra_Kopion_Horn"
+  },
+  "9889fb6f-5ab7-4b8e-b553-8ad7e233741d": {
+   "name": "Vanduul Metal",
+   "short": "On Vanduul (pilot) bodies in Nyx; contract loot: Vanduul tech smugglers",
+   "text": "The Vanduul Metal is a crafting item found on Vanduul (pilot) bodies in Nyx. Contract lootables: Vanduul tech smugglers.",
+   "page": "https://starcitizen.tools/Vanduul_Metal"
+  },
+  "6d9192ac-dfc6-4eaa-bd2c-986e9a9c6ff2": {
+   "name": "Vanduul Plating",
+   "short": "On Vanduul (pilot) bodies in Nyx; contract loot: Vanduul tech smugglers",
+   "text": "The Vanduul Plating is a crafting item found on Vanduul (pilot) bodies in Nyx. Contract lootables: Vanduul tech smugglers.",
+   "page": "https://starcitizen.tools/Vanduul_Plating"
+  },
+  "3b1cf59f-1e6b-4a91-9edb-f8c5ddf791ae": {
+   "name": "Wikelo Favor",
+   "short": "Hand in 50 MG Scrip, 50 Carinite or 50 Council Scrip at a Wikelo Emporium",
+   "text": "Wikelo Favor can be earned by completing contracts offered by Wikelo. Deposit one of the following at Wikelo Emporium: 50 MG Scrip, 50 Carinite (hologram says 40, but contract requires 50), 50 Council Scrip.",
+   "page": "https://starcitizen.tools/Wikelo_Favor"
+  },
+  "124da32f-de8f-45f6-a2f1-81fd47752b2d": {
+   "name": "Yormandi Eye",
+   "short": "Harvested from a Yormandi downed in Site B of the Onyx Facilities",
+   "text": "Yormandi Eye is one of two eyes harvested from a Yormandi downed in Site B of the Onyx Facilities.",
+   "page": "https://starcitizen.tools/Yormandi_Eye"
+  },
+  "2845e7ee-2f52-471b-a0a7-05ca11908fe6": {
+   "name": "Yormandi Tongue",
+   "short": "Harvested from a Yormandi downed in Site B of the Onyx Facilities",
+   "text": "Yormandi Tongue is a tongue harvested from a Yormandi downed in Site B of the Onyx Facilities.",
+   "page": "https://starcitizen.tools/Yormandi_Tongue"
+  }
+ }
+}

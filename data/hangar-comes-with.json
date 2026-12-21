@@ -1,0 +1,14 @@
+{
+ "_help": "Small hand-checked list of craft that come with a flight-ready ship but are not on the RSI Loaner Ship Matrix. Shown as 'Included, from <ship>'. Add a row only after checking a source; note it in 'source'.",
+ "rows": [
+  {
+   "ships": [
+    "Constellation Mk V Centaurus"
+   ],
+   "extras": [
+    "Skylark"
+   ],
+   "source": "starcitizen.tools/Constellation_Mk_V_Centaurus (Star Citizen Wiki): the dedicated ventral dock carries the RSI Skylark; checked 2026-12-15"
+  }
+ ]
+}

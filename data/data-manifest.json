@@ -1,0 +1,58 @@
+{
+  "_help": "SC Tools 3.0.0 live data manifest. SC Tools compares each file's sha256 on startup and auto-pulls updated JSON files.",
+  "updated": "2026-12-21",
+  "files": {
+    "hangar-comes-with.json": {
+      "sha256": "1eaba61160a9e5d660ff74b5e33bee71b398141b9604fbf3a30b25959af7ebdd",
+      "updated": "2026-12-21"
+    },
+    "loadout-planner.json": {
+      "sha256": "3805ea12a5fc20568e623d93d38309ad3b1ac87fcd828ecb4873f10a56b8b3f7",
+      "updated": "2026-12-21"
+    },
+    "loaner-matrix.json": {
+      "sha256": "4c93f244599ba7983a5fa3fe6fb95d84cef8202ef1a7e0bf4913aa317691a6d9",
+      "updated": "2026-12-21"
+    },
+    "quality-snapshot.json": {
+      "sha256": "4ef94d23630598d948ec7af2670f5a8ba3a17475c832fa1dda43efc407e8ff95",
+      "updated": "2026-12-21"
+    },
+    "recipes-snapshot.json": {
+      "sha256": "6c8f81ce22e193b078f9df46348c6aec372fa1dcbacbaf6579185a3eacf78aeb",
+      "updated": "2026-12-21"
+    },
+    "ship-loadouts.json": {
+      "sha256": "f5f4b0065db4f6f9b327605fd057c602ed3422ae94aa2702bcb4b06da1cd5a9d",
+      "updated": "2026-12-21"
+    },
+    "ships-snapshot.json": {
+      "sha256": "e5f78ace4cf6294edc86f05a705b9eea992588dd08db622e8ce935759fa88fc4",
+      "updated": "2026-12-21"
+    },
+    "uex-prices.json": {
+      "sha256": "3a2a6b0ebf11593b18a79b59f269a8ea21f47a26214db87d195f1a35c1897a57",
+      "updated": "2026-12-21"
+    },
+    "uex-ship-prices.json": {
+      "sha256": "94ef1d3e864c796be8de87f2eea1c7ea0cfa052ecdf6688150c5a2bf3a8e0601",
+      "updated": "2026-12-21"
+    },
+    "uex-trade-prices.json": {
+      "sha256": "7ac5e03aa217aa2ede82d26b897f5200a44616fd9edceb0f6313f7d9b45dbfef",
+      "updated": "2026-12-21"
+    },
+    "wikelo-item-sources.json": {
+      "sha256": "5983eca71c3f85779e40241b03c235e4c7be4f2234a3cd56edff344a4569b93e",
+      "updated": "2026-12-21"
+    },
+    "wikelo-items.json": {
+      "sha256": "1b15bac118b4bb1cf7959ae10b1c685baa37c39fff9cc1307436b73dcf2647fc",
+      "updated": "2026-12-21"
+    },
+    "wikelo-snapshot.json": {
+      "sha256": "49331c44f236f40aad5b2674fdc0f1724c3d7c6889c954d6c9c2a4dcb998005c",
+      "updated": "2026-12-21"
+    }
+  }
+}
