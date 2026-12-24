@@ -1,0 +1,333 @@
+{
+  "meta": {
+    "patch": "4.10.3 (LIVE 4.10.3-LIVE.13165946 per Jokers Gambit; SCMINER and VerseBase also label 4.10.3; Dystopian Dynasty values 'as of 2026-11-05')",
+    "retrieved": "2026-12-08",
+    "note": "Values are base Resource Signature (RS) per rock/deposit. The HUD number is base x count. 'typicalMax' = biggest cluster seen in the sources; larger counts are still matched but flagged as unusual. confidence 'confirmed' = three or more independent community sites agree (all derived from the game files via the Star Citizen Wiki datamine). Nothing here was invented; anything uncertain is marked 'uncertain'.",
+    "clusterCapNote": "v1.3.0: 'clusterCap' (ship ores) = the biggest cluster any of the sources above lists for that ore (typicalMax, except where sources disagree: Bexalite up to 6). The Fast reader only accepts base x n with n <= clusterCap, and the matcher only lists those; counts above typicalMax are still flagged unusual. The other kinds use their category's maxCount.",
+    "sources": [
+      "https://scminer.rocks/data/mineral-directory (Star Citizen 4.10.3, ship/ROC/FPS RS values)",
+      "https://starvein.app/en/signatures",
+      "https://jokersgambit.org/mining",
+      "https://jokersgambit.org/mining?tab=salvage (game files 4.10.3-LIVE.13165946, salvage + wreck signatures)",
+      "https://www.dystopiandynasty.org/signatur (Star Citizen Wiki game data, as of 2026-11-05)",
+      "https://verse-base.com/topics/mining.html (4.10.3)",
+      "https://api.star-citizen.wiki/commodities/hadanite (Signature 3000)",
+      "https://neckarushangar.de/en/guides/careers/salvage/ (panels = RS 2000 each)",
+      "https://www.reddit.com/r/starcitizen/comments/1pt2y8a/scanning_changes_panel_salvaging/ (Dec 2025: panels are any signature divisible by 2,000)",
+      "https://robertsspaceindustries.com/community-hub/post/sc-4-7-mineable-resource-signal-spreadsheet-OpHcDn9JzfJ07 (SC 4.7 sheet; example 14,280 = 4x Borase)"
+    ]
+  },
+  "categoryOrder": [
+    "ship",
+    "salvage",
+    "roc",
+    "fps",
+    "wreck"
+  ],
+  "categories": {
+    "ship": {
+      "label": "Ship mining",
+      "maxCount": 12,
+      "entries": [
+        {
+          "name": "Quantainium",
+          "base": 3170,
+          "typicalMax": 2,
+          "clusterCap": 2,
+          "rarity": "legendary",
+          "confidence": "confirmed"
+        },
+        {
+          "name": "Stileron",
+          "base": 3185,
+          "typicalMax": 2,
+          "clusterCap": 2,
+          "rarity": "legendary",
+          "confidence": "confirmed"
+        },
+        {
+          "name": "Savrilium",
+          "base": 3200,
+          "typicalMax": 2,
+          "clusterCap": 2,
+          "rarity": "legendary",
+          "confidence": "confirmed"
+        },
+        {
+          "name": "Ouratite",
+          "base": 3370,
+          "typicalMax": 3,
+          "clusterCap": 3,
+          "rarity": "epic",
+          "confidence": "confirmed"
+        },
+        {
+          "name": "Riccite",
+          "base": 3385,
+          "typicalMax": 3,
+          "clusterCap": 3,
+          "rarity": "epic",
+          "confidence": "confirmed"
+        },
+        {
+          "name": "Lindinium",
+          "base": 3400,
+          "typicalMax": 3,
+          "clusterCap": 3,
+          "rarity": "epic",
+          "confidence": "confirmed"
+        },
+        {
+          "name": "Beryl",
+          "base": 3540,
+          "typicalMax": 4,
+          "clusterCap": 4,
+          "rarity": "rare",
+          "confidence": "confirmed"
+        },
+        {
+          "name": "Taranite",
+          "base": 3555,
+          "typicalMax": 4,
+          "clusterCap": 4,
+          "rarity": "rare",
+          "confidence": "confirmed"
+        },
+        {
+          "name": "Borase",
+          "base": 3570,
+          "typicalMax": 4,
+          "clusterCap": 4,
+          "rarity": "rare",
+          "confidence": "confirmed"
+        },
+        {
+          "name": "Gold",
+          "base": 3585,
+          "typicalMax": 4,
+          "clusterCap": 4,
+          "rarity": "rare",
+          "confidence": "confirmed"
+        },
+        {
+          "name": "Bexalite",
+          "base": 3600,
+          "typicalMax": 4,
+          "clusterCap": 6,
+          "rarity": "rare",
+          "confidence": "confirmed",
+          "note": "Sources disagree on biggest cluster: Jokers Gambit/Dystopian Dynasty show up to 4 rocks (14,400); StarVein's chart draws up to 6 (21,600). Counts 5-6 are still matched but flagged unusual."
+        },
+        {
+          "name": "Laranite",
+          "base": 3825,
+          "typicalMax": 5,
+          "clusterCap": 5,
+          "rarity": "uncommon",
+          "confidence": "confirmed"
+        },
+        {
+          "name": "Aslarite",
+          "base": 3840,
+          "typicalMax": 5,
+          "clusterCap": 5,
+          "rarity": "uncommon",
+          "confidence": "confirmed"
+        },
+        {
+          "name": "Titanium",
+          "base": 3855,
+          "typicalMax": 5,
+          "clusterCap": 5,
+          "rarity": "uncommon",
+          "confidence": "confirmed"
+        },
+        {
+          "name": "Tungsten",
+          "base": 3870,
+          "typicalMax": 5,
+          "clusterCap": 5,
+          "rarity": "uncommon",
+          "confidence": "confirmed"
+        },
+        {
+          "name": "Agricium",
+          "base": 3885,
+          "typicalMax": 5,
+          "clusterCap": 5,
+          "rarity": "uncommon",
+          "confidence": "confirmed"
+        },
+        {
+          "name": "Torite",
+          "base": 3900,
+          "typicalMax": 5,
+          "clusterCap": 5,
+          "rarity": "uncommon",
+          "confidence": "confirmed"
+        },
+        {
+          "name": "Hephaestanite",
+          "base": 4180,
+          "typicalMax": 6,
+          "clusterCap": 6,
+          "rarity": "common",
+          "confidence": "confirmed"
+        },
+        {
+          "name": "Tin",
+          "base": 4195,
+          "typicalMax": 6,
+          "clusterCap": 6,
+          "rarity": "common",
+          "confidence": "confirmed"
+        },
+        {
+          "name": "Quartz",
+          "base": 4210,
+          "typicalMax": 6,
+          "clusterCap": 6,
+          "rarity": "common",
+          "confidence": "confirmed"
+        },
+        {
+          "name": "Corundum",
+          "base": 4225,
+          "typicalMax": 6,
+          "clusterCap": 6,
+          "rarity": "common",
+          "confidence": "confirmed",
+          "note": "Sources disagree on biggest cluster: Jokers Gambit/Dystopian Dynasty show up to 6 (25,350); StarVein's chart shows up to 4 (16,900). The base value 4225 itself agrees everywhere."
+        },
+        {
+          "name": "Copper",
+          "base": 4240,
+          "typicalMax": 6,
+          "clusterCap": 6,
+          "rarity": "common",
+          "confidence": "confirmed"
+        },
+        {
+          "name": "Silicon",
+          "base": 4255,
+          "typicalMax": 6,
+          "clusterCap": 6,
+          "rarity": "common",
+          "confidence": "confirmed"
+        },
+        {
+          "name": "Iron",
+          "base": 4270,
+          "typicalMax": 6,
+          "clusterCap": 6,
+          "rarity": "common",
+          "confidence": "confirmed"
+        },
+        {
+          "name": "Aluminum",
+          "base": 4285,
+          "typicalMax": 6,
+          "clusterCap": 6,
+          "rarity": "common",
+          "confidence": "confirmed"
+        },
+        {
+          "name": "Ice",
+          "base": 4300,
+          "typicalMax": 6,
+          "clusterCap": 6,
+          "rarity": "common",
+          "confidence": "confirmed"
+        }
+      ]
+    },
+    "salvage": {
+      "label": "Salvage",
+      "maxCount": 30,
+      "entries": [
+        {
+          "name": "Hull panels / scrap",
+          "base": 2000,
+          "typicalMax": 15,
+          "rarity": "n/a",
+          "confidence": "confirmed",
+          "note": "2,000 RS each; Jokers Gambit lists up to 15 together. Plants, pods and remains used for harvesting also read 2,000 each, so a multiple of 2,000 is not always a panel."
+        }
+      ]
+    },
+    "roc": {
+      "label": "ROC / ground vehicle",
+      "maxCount": 25,
+      "entries": [
+        {
+          "name": "ROC gem deposits",
+          "base": 4000,
+          "typicalMax": 25,
+          "rarity": "n/a",
+          "confidence": "confirmed",
+          "note": "Signature only tells deposit COUNT, not the gem. Jokers Gambit/Dystopian Dynasty list Beradom, Feynmaline, Glacosite at 4,000; VerseBase/StarVein also list Carinite at 4,000 (shared with hand mining). Which gem depends on location. Clusters of 10-25 per Jokers Gambit."
+        }
+      ]
+    },
+    "fps": {
+      "label": "Hand mining (FPS)",
+      "maxCount": 25,
+      "entries": [
+        {
+          "name": "Hand-mining deposits",
+          "base": 3000,
+          "typicalMax": 25,
+          "rarity": "n/a",
+          "confidence": "confirmed",
+          "note": "Signature only tells deposit COUNT, not the gem. Jokers Gambit/Dystopian Dynasty list Aphorite, Dolivine, Hadanite, Janalite at 3,000; VerseBase/StarVein also list Jaclium, Sadaryx, Saldynium. Sources disagree on the exact gem list, but all agree on 3,000. 3,000 is also the Origin 890 Jump wreck (StarVein notes capital wreck debris shares 3,000)."
+        }
+      ]
+    },
+    "wreck": {
+      "label": "Derelict ship wrecks",
+      "maxCount": 1,
+      "entries": [
+        {
+          "name": "Wreck: Aegis Avenger Titan",
+          "base": 1700,
+          "typicalMax": 1,
+          "rarity": "n/a",
+          "confidence": "uncertain",
+          "note": "Single source (Jokers Gambit, game files 4.10.3). Older (2022/3.18) guides say asteroids read 1,700 each; treat as a hint only."
+        },
+        {
+          "name": "Wreck: Crusader Ares Star Fighter Inferno",
+          "base": 1850,
+          "typicalMax": 1,
+          "rarity": "n/a",
+          "confidence": "uncertain",
+          "note": "Single source (Jokers Gambit, game files 4.10.3). Older guide values for asteroid types in 3.24 (e.g. M-type 1,850) may overlap."
+        },
+        {
+          "name": "Wreck: Aegis Redeemer",
+          "base": 2000,
+          "typicalMax": 1,
+          "rarity": "n/a",
+          "confidence": "uncertain",
+          "note": "Single source (Jokers Gambit). Same value as one hull panel."
+        },
+        {
+          "name": "Wreck: Crusader C2 Hercules Starlifter",
+          "base": 2400,
+          "typicalMax": 1,
+          "rarity": "n/a",
+          "confidence": "uncertain",
+          "note": "Single source (Jokers Gambit); other guides say C2 wrecks are auto-detected as salvage."
+        },
+        {
+          "name": "Wreck: Origin 890 Jump",
+          "base": 3000,
+          "typicalMax": 1,
+          "rarity": "n/a",
+          "confidence": "uncertain",
+          "note": "Jokers Gambit and StarVein both list 3,000 for 890 Jump wreck debris; same value as one hand-mining deposit."
+        }
+      ]
+    }
+  }
+}

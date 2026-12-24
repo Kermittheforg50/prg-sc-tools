@@ -1,4 +1,4 @@
-# SC Tools (v3.0.0)
+# SC Tools (v3.0.3)
 
 A standalone, local-first Windows desktop companion app (`SC-Tools.exe`) for **Star Citizen**—built as a perk for members of **Promethean Recovery Group (`PROMERG`)** and free for personal Star Citizen play.
 
