@@ -1,0 +1,54 @@
+name: PR test build
+
+on:
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  windows-test-zip:
+    runs-on: windows-latest
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "8.0.x"
+
+      - name: Build
+        run: dotnet build SC-Tools.sln -c Release
+
+      - name: Test
+        run: dotnet test src/ScTools.Tests/ScTools.Tests.csproj -c Release
+
+      - name: Publish win-x64
+        run: >
+          dotnet publish src/SC-Tools/SC-Tools.csproj
+          -c Release
+          -r win-x64
+          --self-contained true
+          -p:PublishSingleFile=true
+          -p:IncludeNativeLibrariesForSelfExtract=true
+          -o publish/app
+
+      - name: Package test zip
+        shell: pwsh
+        run: |
+          $stage = "publish/SC-Tools"
+          New-Item -ItemType Directory -Force -Path $stage | Out-Null
+          Copy-Item publish/app/SC-Tools.exe $stage/
+          Copy-Item CHANGELOG.md, README.md, THIRD-PARTY-NOTICES.txt $stage/
+          Copy-Item data $stage/data -Recurse
+          Copy-Item fonts $stage/fonts -Recurse
+          Copy-Item tools $stage/tools -Recurse
+          Compress-Archive -Path $stage -DestinationPath publish/SC-Tools-v3.0.3-pr-test.zip -Force
+
+      - name: Upload test zip
+        uses: actions/upload-artifact@v4
+        with:
+          name: SC-Tools-v3.0.3-pr-test
+          path: publish/SC-Tools-v3.0.3-pr-test.zip
+          if-no-files-found: error

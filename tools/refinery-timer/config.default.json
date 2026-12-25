@@ -1,0 +1,53 @@
+{
+  "_help": "Edit this file with Notepad, then restart the timer. Colors are #RRGGBB. Sizes are screen pixels.",
+  "hotkeys": {
+    "capture": "Ctrl+Shift+R",
+    "clearStation": "Ctrl+Shift+C",
+    "clearAll": "Ctrl+Shift+X",
+    "undo": "Ctrl+Shift+U",
+    "manager": "Ctrl+Shift+E"
+  },
+  "_soundHelp": "Leave sound empty for the Windows chime, put a full path to any .wav file (use double backslashes, like C:\\Users\\you\\Music\\ready.wav), or a .wav file name in this folder, or none for silence.",
+  "sound": "",
+  "_panelHelp": "monitor: game = the monitor Star Citizen is on (or 0, 1, 2...). anchor: top-left, top-center, top-right, bottom-left, bottom-center, bottom-right, center. offsetX/offsetY move it away from that spot.",
+  "monitor": "game",
+  "anchor": "top-center",
+  "offsetX": 0,
+  "offsetY": 12,
+  "maxLines": 4,
+  "_showHelp": "showWhen: always = panel shows whenever there are jobs. soon = panel stays hidden until a job is within soonMinutes of finishing (or finished). Hotkey messages still show it briefly. opacity: 0.1 (see-through) to 1.0 (solid).",
+  "showWhen": "always",
+  "soonMinutes": 15,
+  "fontFamily": "OpenDyslexic",
+  "fontFallbacks": [
+    "OpenDyslexic3",
+    "OpenDyslexic Alta",
+    "Verdana",
+    "Segoe UI",
+    "Arial"
+  ],
+  "fontSize": 24,
+  "textColor": "#FFFFFF",
+  "readyColor": "#7CFC9A",
+  "moreColor": "#B0B8C0",
+  "statusColor": "#FFD27F",
+  "warnColor": "#FF9F6B",
+  "backgroundColor": "#101418",
+  "borderColor": "#3A4450",
+  "opacity": 0.88,
+  "padding": 10,
+  "dedupeSeconds": 120,
+  "statusSeconds": 6,
+  "manualEntryWhenGameNotRunning": true,
+  "ocr": {
+    "fullScreenScale": 1.5,
+    "cropScale": 3,
+    "threshold": 0,
+    "brightText": true,
+    "margin": 12,
+    "language": ""
+  },
+  "gameProcessName": "StarCitizen",
+  "saveDebugImages": false,
+  "fontChoice": "app"
+}
