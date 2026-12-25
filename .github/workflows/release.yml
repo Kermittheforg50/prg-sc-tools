@@ -1,0 +1,136 @@
+name: Release
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  publish-release:
+    runs-on: windows-latest
+    permissions:
+      contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Read version
+        id: version
+        shell: pwsh
+        run: |
+          $versionNode = Select-Xml -Path "src/SC-Tools/SC-Tools.csproj" -XPath "//Version" | Select-Object -First 1
+          if (-not $versionNode -or [string]::IsNullOrWhiteSpace($versionNode.Node.InnerText)) {
+            throw "Could not read <Version> from src/SC-Tools/SC-Tools.csproj"
+          }
+          $version = $versionNode.Node.InnerText.Trim()
+          $tag = "v$version"
+          "VERSION=$version" | Out-File -FilePath $env:GITHUB_ENV -Append -Encoding utf8
+          "TAG=$tag" | Out-File -FilePath $env:GITHUB_ENV -Append -Encoding utf8
+          Write-Host "Version $version -> tag $tag"
+
+      - name: Skip if release already exists
+        id: existing
+        shell: pwsh
+        run: |
+          gh release view "$env:TAG" --repo "$env:GITHUB_REPOSITORY" 2>$null
+          if ($LASTEXITCODE -eq 0) {
+            Write-Host "Release $env:TAG already exists. Skipping publish so this push does not overwrite it."
+            "skip=true" | Out-File -FilePath $env:GITHUB_OUTPUT -Append -Encoding utf8
+            exit 0
+          }
+          Write-Host "Release $env:TAG does not exist yet. Continuing with build and publish."
+          "skip=false" | Out-File -FilePath $env:GITHUB_OUTPUT -Append -Encoding utf8
+
+      - name: Setup .NET
+        if: steps.existing.outputs.skip != 'true'
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "8.0.x"
+
+      - name: Build
+        if: steps.existing.outputs.skip != 'true'
+        run: dotnet build SC-Tools.sln -c Release
+
+      - name: Test
+        if: steps.existing.outputs.skip != 'true'
+        run: dotnet test src/ScTools.Tests/ScTools.Tests.csproj -c Release
+
+      - name: Publish win-x64
+        if: steps.existing.outputs.skip != 'true'
+        run: >
+          dotnet publish src/SC-Tools/SC-Tools.csproj
+          -c Release
+          -r win-x64
+          --self-contained true
+          -p:PublishSingleFile=true
+          -p:IncludeNativeLibrariesForSelfExtract=true
+          -o publish/app
+
+      - name: Package release zip
+        if: steps.existing.outputs.skip != 'true'
+        shell: pwsh
+        run: |
+          # Match SC-Tools-v3.0.2.zip: zip root is SC-Tools/ with exe, data/, fonts/, tools/.
+          # The auto-updater extracts the zip and, when the archive has a single top-level
+          # folder and no root files, installs from that SC-Tools/ folder.
+          $stage = "publish/SC-Tools"
+          New-Item -ItemType Directory -Force -Path $stage | Out-Null
+          Copy-Item publish/app/SC-Tools.exe $stage/
+          Copy-Item CHANGELOG.md, README.md, THIRD-PARTY-NOTICES.txt $stage/
+          Copy-Item data $stage/data -Recurse
+          Copy-Item fonts $stage/fonts -Recurse
+          Copy-Item tools $stage/tools -Recurse
+          $zip = "publish/SC-Tools-v$env:VERSION.zip"
+          if (Test-Path $zip) { Remove-Item $zip -Force }
+          Compress-Archive -Path $stage -DestinationPath $zip -Force
+          Write-Host "Packaged $zip"
+
+      - name: Extract changelog notes
+        if: steps.existing.outputs.skip != 'true'
+        shell: pwsh
+        run: |
+          $notesPath = "publish/release-notes.md"
+          $fallback = "SC Tools $env:VERSION"
+          if (-not (Test-Path CHANGELOG.md)) {
+            Set-Content -Path $notesPath -Value $fallback -Encoding utf8
+            Write-Host "CHANGELOG.md not found; using fallback notes."
+            exit 0
+          }
+          $lines = Get-Content CHANGELOG.md
+          $start = -1
+          for ($i = 0; $i -lt $lines.Count; $i++) {
+            if ($lines[$i] -match "^##\s+$([regex]::Escape($env:VERSION))(\s|$)") {
+              $start = $i
+              break
+            }
+          }
+          if ($start -lt 0) {
+            Set-Content -Path $notesPath -Value $fallback -Encoding utf8
+            Write-Host "No CHANGELOG.md section for $env:VERSION; using fallback notes."
+            exit 0
+          }
+          $end = $lines.Count
+          for ($i = $start + 1; $i -lt $lines.Count; $i++) {
+            if ($lines[$i] -match "^##\s+") {
+              $end = $i
+              break
+            }
+          }
+          $section = ($lines[$start..($end - 1)] -join "`n").Trim()
+          if ([string]::IsNullOrWhiteSpace($section)) {
+            $section = $fallback
+          }
+          Set-Content -Path $notesPath -Value $section -Encoding utf8
+          Write-Host "Wrote release notes from CHANGELOG.md section $env:VERSION"
+
+      - name: Create GitHub Release
+        if: steps.existing.outputs.skip != 'true'
+        shell: pwsh
+        run: |
+          $zip = "publish/SC-Tools-v$env:VERSION.zip"
+          if (-not (Test-Path $zip)) {
+            throw "Release zip not found: $zip"
+          }
+          gh release create "$env:TAG" "$zip" --title "SC Tools $env:VERSION" --notes-file publish/release-notes.md --target main --repo "$env:GITHUB_REPOSITORY"
