@@ -42,6 +42,7 @@ jobs:
           }
           Write-Host "Release $env:TAG does not exist yet. Continuing with build and publish."
           "skip=false" | Out-File -FilePath $env:GITHUB_OUTPUT -Append -Encoding utf8
+          exit 0
 
       - name: Setup .NET
         if: steps.existing.outputs.skip != 'true'
