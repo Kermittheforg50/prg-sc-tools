@@ -9,9 +9,7 @@ public class LoadoutMutationTests
 {
 	private static LoadoutPlanDb Db()
 	{
-		LoadoutPlanDb db = Loadout.ReadPlanDb("/workspace/prg-sc-tools-local/data/loadout-planner.json");
-		Assert.True(db.Ok, db.Error);
-		return db;
+		return LoadoutTestDb.Load();
 	}
 
 	[Theory]
