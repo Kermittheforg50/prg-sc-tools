@@ -68,7 +68,7 @@ public sealed class TelemetryBarForm : Form
 	{
 		get
 		{
-			CreateParams createParams = CreateParams;
+			CreateParams createParams = base.CreateParams;
 			createParams.ExStyle |= 0x8080088;
 			if (clickThrough)
 			{

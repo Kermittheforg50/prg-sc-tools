@@ -37,6 +37,8 @@ public sealed class HangarRow
 
 	public List<string> Notes = new List<string>();
 
+	public List<string> PledgeDates = new List<string>();
+
 	public int Cargo
 	{
 		get

@@ -533,6 +533,200 @@ public static class Loadout
 		return list;
 	}
 
+
+	public static List<LoadoutCategory> DisplayColumns(LoadoutState state)
+	{
+		List<LoadoutCategory> columns = new List<LoadoutCategory>();
+		foreach (LoadoutCategory category in Categories(state))
+		{
+			string cat = category.Name;
+			List<int> split = SplitSlotIndexes(state, cat);
+			if (split.Count >= 2 && (cat == "Coolers" || cat == "Mining"))
+			{
+				for (int i = 0; i < split.Count; i++)
+				{
+					columns.Add(SlotColumn(state, cat, split[i], i + 1));
+				}
+				continue;
+			}
+			category.Cat = cat;
+			category.SlotIndex = -1;
+			columns.Add(category);
+		}
+		return columns;
+	}
+
+	private static List<int> SplitSlotIndexes(LoadoutState state, string cat)
+	{
+		List<int> list = new List<int>();
+		if (state == null)
+		{
+			return list;
+		}
+		for (int i = 0; i < state.Slots.Count; i++)
+		{
+			LoadoutSlot slot = state.Slots[i];
+			if (!slot.Item.HasValue || !CatOf.ContainsKey(slot.Type) || CatOf[slot.Type] != cat)
+			{
+				continue;
+			}
+			if (slot.Type == "WeaponGun")
+			{
+				continue;
+			}
+			if (Range(slot.Item)[1] <= 0.0)
+			{
+				continue;
+			}
+			list.Add(i);
+		}
+		return list;
+	}
+
+	private static LoadoutCategory SlotColumn(LoadoutState state, string cat, int index, int number)
+	{
+		LoadoutSlot slot = state.Slots[index];
+		double[] range = Range(slot.Item);
+		bool modeDisabled = IsCategoryModeDisabled(state, cat);
+		bool categoryOff = !modeDisabled && IsCategoryPoweredOff(state, cat);
+		bool slotOff = !slot.Enabled;
+		bool off = categoryOff || slotOff;
+		string label = (cat == "Coolers" ? "Cooler " : "Mining ") + number;
+		return new LoadoutCategory
+		{
+			Name = label,
+			Cat = cat,
+			SlotIndex = index,
+			Pips = (off || modeDisabled) ? 0.0 : slot.Pips,
+			Min = range[0],
+			Max = range[1],
+			Active = !off && !modeDisabled,
+			PoweredOff = off,
+			ModeDisabled = modeDisabled,
+			Parts = 1
+		};
+	}
+
+	public static bool SetSlotPips(LoadoutState state, int index, double target)
+	{
+		if (state == null || index < 0 || index >= state.Slots.Count)
+		{
+			return false;
+		}
+		LoadoutSlot slot = state.Slots[index];
+		if (!SlotActive(state, slot))
+		{
+			return false;
+		}
+		double[] range = Range(slot.Item);
+		double want = Math.Max(range[0], Math.Min(range[1], Math.Round(target)));
+		bool changed = false;
+		int guard = 0;
+		while (guard++ < 200 && Math.Abs(slot.Pips - want) > 0.0001)
+		{
+			int delta = slot.Pips < want ? 1 : -1;
+			if (!StepSlotPips(state, index, delta))
+			{
+				break;
+			}
+			changed = true;
+		}
+		return changed;
+	}
+
+	public static bool StepSlotPips(LoadoutState state, int index, int delta)
+	{
+		if (state == null || index < 0 || index >= state.Slots.Count || delta == 0)
+		{
+			return false;
+		}
+		LoadoutSlot slot = state.Slots[index];
+		if (!SlotActive(state, slot))
+		{
+			return false;
+		}
+		double[] range = Range(slot.Item);
+		if (delta > 0)
+		{
+			if (slot.Pips + 1.0 > range[1] + 0.0001)
+			{
+				return false;
+			}
+			if (PowerUsed(state) + 1.0 > PowerAvailable(state) + 0.0001)
+			{
+				return false;
+			}
+			slot.Pips += 1.0;
+			return true;
+		}
+		if (slot.Pips - 1.0 < range[0] - 0.0001)
+		{
+			return false;
+		}
+		slot.Pips -= 1.0;
+		return true;
+	}
+
+	public static bool CanStepSlot(LoadoutState state, int index, int delta)
+	{
+		if (state == null || index < 0 || index >= state.Slots.Count)
+		{
+			return false;
+		}
+		LoadoutSlot slot = state.Slots[index];
+		if (!SlotActive(state, slot))
+		{
+			return false;
+		}
+		double[] range = Range(slot.Item);
+		if (delta > 0)
+		{
+			return slot.Pips + 1.0 <= range[1] + 0.0001 && PowerUsed(state) + 1.0 <= PowerAvailable(state) + 0.0001;
+		}
+		return slot.Pips - 1.0 >= range[0] - 0.0001;
+	}
+
+	public static bool ToggleSplitSlot(LoadoutState state, int index)
+	{
+		if (state == null || index < 0 || index >= state.Slots.Count)
+		{
+			return false;
+		}
+		LoadoutSlot slot = state.Slots[index];
+		if (slot.Type != "Cooler" && slot.Type != "WeaponMining")
+		{
+			return false;
+		}
+		string cat = CatOf[slot.Type];
+		if (IsCategoryModeDisabled(state, cat))
+		{
+			return false;
+		}
+		if (IsCategoryPoweredOff(state, cat))
+		{
+			SetCategoryPower(state, cat, true);
+			for (int i = 0; i < state.Slots.Count; i++)
+			{
+				LoadoutSlot other = state.Slots[i];
+				if (other.Item.HasValue && CatOf.ContainsKey(other.Type) && CatOf[other.Type] == cat)
+				{
+					other.Enabled = i == index;
+					if (!other.Enabled)
+					{
+						other.Pips = 0.0;
+					}
+				}
+			}
+			if (SlotActive(state, slot))
+			{
+				slot.Pips = Range(slot.Item)[0];
+			}
+			ClampToAvailable(state);
+			return true;
+		}
+		return SetSlotEnabled(state, index, !slot.Enabled);
+	}
+
 	public static void AutoAllocate(LoadoutState state)
 	{
 		PipsDefault(state);
@@ -565,7 +759,7 @@ public static class Loadout
 			return false;
 		}
 		LoadoutSlot slot = state.Slots[index];
-		if (slot.Type != "Cooler" && slot.Type != "PowerPlant")
+		if (slot.Type != "Cooler" && slot.Type != "PowerPlant" && slot.Type != "WeaponMining")
 		{
 			return false;
 		}

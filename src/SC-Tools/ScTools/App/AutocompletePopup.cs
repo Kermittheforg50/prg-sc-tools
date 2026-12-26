@@ -199,6 +199,10 @@ public sealed class AutocompletePopup : IDisposable
 			return;
 		}
 		List<string> list = FuzzySearch.Match(((Control)box).Text, getItems(), maxResults);
+		if (HiddenHangarShip.IsUnlockQuery(((Control)box).Text) && !list.Exists((string s) => string.Equals(s, HiddenHangarShip.Name, StringComparison.OrdinalIgnoreCase)))
+		{
+			list.Insert(0, HiddenHangarShip.Name);
+		}
 		if (list.Count == 0)
 		{
 			Hide();

@@ -355,6 +355,7 @@ public sealed class HangarTab : Panel
 			"ingame" => ColorTranslator.FromHtml("#90D5FF"), 
 			"wikelo" => ColorTranslator.FromHtml("#D8A6FF"), 
 			"exec" => ColorTranslator.FromHtml("#FF9E80"), 
+			"pledged" => UiTheme.Green, 
 			_ => UiTheme.Muted, 
 		};
 	}
@@ -375,6 +376,8 @@ public sealed class HangarTab : Panel
 			return "Wikelo";
 		case "exec":
 			return "Exec";
+		case "pledged":
+			return "Pledged";
 		default:
 			if (!string.IsNullOrWhiteSpace(fallback))
 			{
@@ -526,6 +529,28 @@ public sealed class HangarTab : Panel
 			hangarRow.Title,
 			"Group: " + NiceGroupTitle(hangarRow.Group, hangarRow.GroupLabel)
 		};
+		if (HiddenHangarShip.IsShipName(hangarRow.Name))
+		{
+			if (hangarRow.CustomNames.Count > 0)
+			{
+				list.Add("Custom name: " + string.Join(", ", hangarRow.CustomNames));
+			}
+			list.AddRange(HiddenHangarShip.DetailLines());
+			if (hangarRow.PledgeDates.Count > 0)
+			{
+				list.Add("Pledge date: " + string.Join(", ", hangarRow.PledgeDates));
+			}
+			if (hangarRow.LtiKnown > 0)
+			{
+				list.Add("LTI: " + (hangarRow.LtiYes > 0 ? "yes" : "no"));
+			}
+			foreach (string note in hangarRow.Notes)
+			{
+				list.Add("Notes: " + note);
+			}
+			((Control)ownedDetail).Text = string.Join(Environment.NewLine, list);
+			return;
+		}
 		if (hangarRow.Ship.HasValue)
 		{
 			JsonElement value = hangarRow.Ship.Value;
@@ -818,6 +843,10 @@ public sealed class HangarTab : Panel
 		ShipPriceDb shipPrices = game.ShipPrices;
 		TextBox obj = buySearch;
 		buyView = ShipPrices.FilterList(shipPrices, ((obj != null) ? ((Control)obj).Text : null) ?? "");
+		if (HiddenHangarShip.IsUnlockQuery(((obj != null) ? ((Control)obj).Text : null) ?? "") && !buyView.Exists((JsonElement s) => HiddenHangarShip.IsShipName(J.Str(s, "name"))))
+		{
+			buyView.Insert(0, HiddenHangarShip.Ship);
+		}
 		buyList.BeginUpdate();
 		buyList.Items.Clear();
 		foreach (JsonElement item in buyView)
@@ -838,6 +867,13 @@ public sealed class HangarTab : Panel
 		}
 		else
 		{
+			if (HiddenHangarShip.IsShipName(J.Str(buyView[selectedIndex], "name")))
+			{
+				List<string> hiddenLines = new List<string> { HiddenHangarShip.Name };
+				hiddenLines.AddRange(HiddenHangarShip.DetailLines());
+				((Control)buyDetail).Text = string.Join(Environment.NewLine, hiddenLines);
+				return;
+			}
 			((Control)buyDetail).Text = string.Join(Environment.NewLine, ShipPrices.BuyLines(game.ShipPrices, buyView[selectedIndex]));
 		}
 	}

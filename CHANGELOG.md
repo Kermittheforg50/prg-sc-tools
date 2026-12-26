@@ -8,7 +8,7 @@
 - **Loadout Planner:** Clickable pip bars, per-cooler and per-power-plant toggles, multi-plant pip math (`sum(Round(Pips_i/n)) + (n-1)*sum(Size_i)`), Cooling % bar, SCM/NAV mode, Auto-allocate, and **Reset to Stock**.
 - **Log tab:** Optional Death Log from `<Actor Death>` in Game.log, session logs saved under `my-settings/session-logs/` with 30-day prune, and a date filter next to the tool filter.
 - **Auto-start / auto-close:** Companion tools no longer start just because SC Tools opened. They follow the Star Citizen watcher, and process names with `.exe` now match.
-- **What's New popup:** First launch after a version change shows the changelog.
+- **What's New tab:** First launch after a version change opens on the What's New tab.
 - **Antivirus-friendly updates:** Update zip unpacks into `SC-Tools\_update\` instead of `%TEMP%`.
 
 ## 3.0.2 — Telemetry Bar Annunciator Row, Hauling Save/Import, Searchable Dropdowns, UEX Data Refresh (2026-12-22)

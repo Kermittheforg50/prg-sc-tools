@@ -597,14 +597,7 @@ public sealed class MainForm : Form
 		{
 			return;
 		}
-		try
-		{
-			string notes = WhatsNewTab.ReadNotes(root);
-			MessageBox.Show(this, notes, "What's New in SC Tools " + ToolsConfig.AppVersion, MessageBoxButtons.OK, MessageBoxIcon.Information);
-		}
-		catch
-		{
-		}
+		ShowTab("whatsnew");
 		settings.LastSeenVersion = ToolsConfig.AppVersion;
 		ToolsConfig.SaveSettings(SettingsStore.SettingsFile(root, "launcher-settings.json"), settings);
 	}
