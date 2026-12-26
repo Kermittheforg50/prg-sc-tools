@@ -19,6 +19,10 @@ public sealed class HangarData
 		{
 			"exec",
 			new List<HangarManual>()
+		},
+		{
+			"pledged",
+			new List<HangarManual>()
 		}
 	};
 

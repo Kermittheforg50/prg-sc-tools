@@ -27,7 +27,7 @@ public sealed class OverlayStripForm : Form
 	{
 		get
 		{
-			CreateParams createParams = CreateParams;
+			CreateParams createParams = base.CreateParams;
 			createParams.ExStyle |= 0x80000A8;
 			return createParams;
 		}

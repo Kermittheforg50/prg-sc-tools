@@ -23,9 +23,9 @@ public static class Hangar
 		public List<string> Notes = new List<string>();
 	}
 
-	public static readonly string[] ManualGroups = new string[3] { "ingame", "wikelo", "exec" };
+	public static readonly string[] ManualGroups = new string[4] { "ingame", "wikelo", "exec", "pledged" };
 
-	public static readonly string[] GroupOrder = new string[8] { "flight", "concept", "unknown", "extras", "fyingame", "ingame", "wikelo", "exec" };
+	public static readonly string[] GroupOrder = new string[9] { "pledged", "flight", "concept", "unknown", "extras", "fyingame", "ingame", "wikelo", "exec" };
 
 	public static readonly Dictionary<string, string> GroupLabels = new Dictionary<string, string>
 	{
@@ -36,7 +36,8 @@ public static class Hangar
 		{ "fyingame", "In game (from FleetYards)" },
 		{ "ingame", "Bought in game (aUEC)" },
 		{ "wikelo", "Wikelo" },
-		{ "exec", "Exec Hangar" }
+		{ "exec", "Exec Hangar" },
+		{ "pledged", "Pledged" }
 	};
 
 	public const int MaxManual = 500;
@@ -108,6 +109,10 @@ public static class Hangar
 
 	public static JsonElement? FindShip(ShipDb db, string name)
 	{
+		if (HiddenHangarShip.IsShipName(name))
+		{
+			return HiddenHangarShip.Ship;
+		}
 		if (db == null || !db.Ok)
 		{
 			return null;
@@ -413,14 +418,74 @@ public static class Hangar
 							{
 								Id = text2,
 								Name = J.Str(item2, "name").Trim(),
-								CustomName = J.Str(item2, "customName").Trim()
+								CustomName = J.Str(item2, "customName").Trim(),
+								PledgeDate = J.Str(item2, "pledgeDate").Trim(),
+								Lti = JsonFlag(item2, "lti"),
+								Notes = J.Str(item2, "notes").Trim()
 							});
 						}
 					}
 				}
 			}
 		}
+		NormalizeHiddenShip(hangarData);
 		return hangarData;
+	}
+
+	private static void NormalizeHiddenShip(HangarData data)
+	{
+		if (data == null || !data.Manual.ContainsKey("pledged"))
+		{
+			return;
+		}
+		List<HangarManual> moved = new List<HangarManual>();
+		foreach (string key in ManualGroups)
+		{
+			if (key == "pledged")
+			{
+				continue;
+			}
+			List<HangarManual> keep = new List<HangarManual>();
+			foreach (HangarManual item in data.Manual[key])
+			{
+				if (item != null && HiddenHangarShip.IsShipName(item.Name))
+				{
+					moved.Add(item);
+				}
+				else
+				{
+					keep.Add(item);
+				}
+			}
+			data.Manual[key] = keep;
+		}
+		foreach (HangarManual item in moved)
+		{
+			data.Manual["pledged"].Add(item);
+		}
+		foreach (HangarManual item in data.Manual["pledged"])
+		{
+			if (item != null && HiddenHangarShip.IsShipName(item.Name))
+			{
+				item.Name = HiddenHangarShip.Name;
+				if (string.IsNullOrEmpty(item.CustomName))
+				{
+					item.CustomName = HiddenHangarShip.CustomName;
+				}
+				if (string.IsNullOrEmpty(item.PledgeDate))
+				{
+					item.PledgeDate = HiddenHangarShip.PledgeDate;
+				}
+				if (!item.Lti.HasValue)
+				{
+					item.Lti = true;
+				}
+				if (string.IsNullOrEmpty(item.Notes))
+				{
+					item.Notes = HiddenHangarShip.Notes;
+				}
+			}
+		}
 	}
 
 	private static string Q(string s)
@@ -517,6 +582,18 @@ public static class Hangar
 					{
 						text2 = text2 + ",\"customName\":" + Q(item2.CustomName);
 					}
+					if (!string.IsNullOrEmpty(item2.PledgeDate))
+					{
+						text2 = text2 + ",\"pledgeDate\":" + Q(item2.PledgeDate);
+					}
+					if (item2.Lti.HasValue)
+					{
+						text2 = text2 + ",\"lti\":" + (item2.Lti.Value ? "true" : "false");
+					}
+					if (!string.IsNullOrEmpty(item2.Notes))
+					{
+						text2 = text2 + ",\"notes\":" + Q(item2.Notes);
+					}
 					list3.Add(text2 + "}");
 				}
 			}
@@ -547,6 +624,13 @@ public static class Hangar
 		}
 		string text = Collapse(name);
 		string text2 = Collapse(customName);
+		bool hidden = HiddenHangarShip.IsAddName(text);
+		if (hidden)
+		{
+			text = HiddenHangarShip.Name;
+			text2 = HiddenHangarShip.CustomName;
+			group = "pledged";
+		}
 		if (text == "")
 		{
 			error = "Pick or type a ship.";
@@ -569,12 +653,19 @@ public static class Hangar
 		}
 		for (int i = 0; i < count; i++)
 		{
-			data.Manual[group].Add(new HangarManual
+			HangarManual manual = new HangarManual
 			{
 				Id = Guid.NewGuid().ToString("N").Substring(0, 12),
 				Name = text,
 				CustomName = text2
-			});
+			};
+			if (hidden)
+			{
+				manual.PledgeDate = HiddenHangarShip.PledgeDate;
+				manual.Lti = true;
+				manual.Notes = HiddenHangarShip.Notes;
+			}
+			data.Manual[group].Add(manual);
 		}
 		return true;
 	}
@@ -795,7 +886,23 @@ public static class Hangar
 			{
 				if (item3 != null)
 				{
-					func(text, item3.Name, FindShip(db, item3.Name), null, item3.Id, item3.CustomName);
+					HangarRow manualRow = func(text, item3.Name, FindShip(db, item3.Name), null, item3.Id, item3.CustomName);
+					if (!string.IsNullOrEmpty(item3.PledgeDate) && !manualRow.PledgeDates.Contains(item3.PledgeDate))
+					{
+						manualRow.PledgeDates.Add(item3.PledgeDate);
+					}
+					if (item3.Lti.HasValue)
+					{
+						manualRow.LtiKnown++;
+						if (item3.Lti.Value)
+						{
+							manualRow.LtiYes++;
+						}
+					}
+					if (!string.IsNullOrEmpty(item3.Notes) && !manualRow.Notes.Contains(item3.Notes))
+					{
+						manualRow.Notes.Add(item3.Notes);
+					}
 				}
 			}
 		}
@@ -822,6 +929,10 @@ public static class Hangar
 				if (item4.Count > 1)
 				{
 					item4.Title = item4.Name + " ×" + item4.Count;
+				}
+				if (HiddenHangarShip.IsShipName(item4.Name) && item4.CustomNames.Count > 0)
+				{
+					item4.Title = item4.Title + " — " + string.Join(", ", item4.CustomNames);
 				}
 				list2.Add(item4);
 			}

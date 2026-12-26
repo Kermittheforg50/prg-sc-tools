@@ -18,6 +18,8 @@ public sealed class LoadoutForm : Form
 
 		public string Cat;
 
+		public int SlotIndex = -1;
+
 		public int Delta;
 
 		public bool IsPowerToggle;
@@ -42,6 +44,12 @@ public sealed class LoadoutForm : Form
 	private string currentPresetName = "";
 
 	private bool loadingUi;
+
+	private bool swapApplyPending;
+
+	private bool shipChangePending;
+
+	private List<string> loadedSwapLabels = new List<string>();
 
 	private readonly ComboBox cShip;
 
@@ -280,10 +288,21 @@ public sealed class LoadoutForm : Form
 		}
 		cShip.SelectedIndexChanged += delegate
 		{
-			if (!loadingUi && ((ListControl)cShip).SelectedIndex >= 0)
+			if (loadingUi || shipChangePending || ((ListControl)cShip).SelectedIndex < 0)
 			{
-				SelectShip(shipChoices[((ListControl)cShip).SelectedIndex].Key);
+				return;
 			}
+			int shipIndex = ((ListControl)cShip).SelectedIndex;
+			shipChangePending = true;
+			BeginInvoke((Action)delegate
+			{
+				shipChangePending = false;
+				if (((Control)this).IsDisposed || loadingUi || shipIndex < 0 || shipIndex >= shipChoices.Count)
+				{
+					return;
+				}
+				SelectShip(shipChoices[shipIndex].Key);
+			});
 		};
 		bShields = ui.MakeButton("SCM mode", primary: true, 108, 28);
 		((Control)bShields).Click += delegate
@@ -438,8 +457,9 @@ public sealed class LoadoutForm : Form
 		pipPanel = new Panel
 		{
 			Dock = (DockStyle)1,
-			Height = Math.Max(268, ui.S(268)),
-			BackColor = UiTheme.LogBg
+			Height = Math.Max(286, ui.S(286)),
+			BackColor = UiTheme.LogBg,
+			AutoScroll = true
 		};
 		((Control)pipPanel).Paint += (PaintEventHandler)delegate(object? s, PaintEventArgs e)
 		{
@@ -450,6 +470,10 @@ public sealed class LoadoutForm : Form
 			PipClick(e.Location);
 		};
 		typeof(Panel).GetProperty("DoubleBuffered", BindingFlags.Instance | BindingFlags.NonPublic)?.SetValue(pipPanel, true);
+		((Control)pipPanel).Resize += delegate
+		{
+			UpdatePipScroll();
+		};
 		SplitContainer split = new SplitContainer
 		{
 			Dock = (DockStyle)5,
@@ -508,7 +532,19 @@ public sealed class LoadoutForm : Form
 		MakeSearchable(cSwap);
 		cSwap.SelectedIndexChanged += delegate
 		{
-			ApplySwap();
+			if (loadingUi || swapApplyPending)
+			{
+				return;
+			}
+			swapApplyPending = true;
+			BeginInvoke((Action)delegate
+			{
+				swapApplyPending = false;
+				if (!((Control)this).IsDisposed)
+				{
+					ApplySwap();
+				}
+			});
 		};
 		val11.Controls.Add((Control)(object)cSwap, 1, 0);
 		modFlow = new FlowLayoutPanel
@@ -654,7 +690,8 @@ public sealed class LoadoutForm : Form
 			return;
 		}
 		float scale = g.DpiX / 96f * ((float)ui.TextScale / 100f);
-		List<LoadoutCategory> list = Loadout.Categories(state);
+		g.TranslateTransform(pipPanel.AutoScrollPosition.X, pipPanel.AutoScrollPosition.Y);
+		List<LoadoutCategory> list = Loadout.DisplayColumns(state);
 		SolidBrush val = new SolidBrush(UiTheme.Text);
 		try
 		{
@@ -709,10 +746,9 @@ public sealed class LoadoutForm : Form
 																g.DrawString("This ship has no parts with power pips in the data.", ui.Small, (Brush)(object)val2, (float)Sc(8, scale), (float)Sc(34, scale));
 																return;
 															}
-															int width = ((Control)pipPanel).ClientSize.Width;
 															int height = ((Control)pipPanel).ClientSize.Height;
-															int num = Math.Max(1, Math.Min(Sc(128, scale), (width - Sc(16, scale)) / list.Count));
-															int num2 = Sc(50, scale);
+															int num = PipColumnWidth(scale, list.Count);
+															int num2 = Sc(68, scale);
 															int num3 = Sc(24, scale);
 															int num4 = Sc(24, scale);
 															int num5 = Math.Max(36, height - num2 - Sc(26, scale) - num3 - num4 - Sc(14, scale));
@@ -721,7 +757,7 @@ public sealed class LoadoutForm : Form
 																LoadoutCategory loadoutCategory = list[i];
 																int num6 = Sc(8, scale) + i * num;
 																int num7 = Math.Max(2, num - Sc(16, scale));
-																g.DrawString(loadoutCategory.Name, ui.Small, (Brush)(object)((loadoutCategory.PoweredOff || loadoutCategory.ModeDisabled) ? val2 : val), (float)(num6 + Sc(8, scale)), (float)Sc(28, scale));
+																g.DrawString(loadoutCategory.Name, ui.Small, (Brush)(object)((loadoutCategory.PoweredOff || loadoutCategory.ModeDisabled) ? val2 : val), (float)(num6 + Sc(8, scale)), (float)Sc(46, scale));
 																if (loadoutCategory.ModeDisabled)
 																{
 																	g.DrawString("off in mode", ui.Small, (Brush)(object)val2, (float)(num6 + Sc(8, scale)), (float)(num2 + Sc(4, scale)));
@@ -764,7 +800,8 @@ public sealed class LoadoutForm : Form
 																		pipHits.Add(new PipHit
 																		{
 																			Rect = rectangle,
-																			Cat = loadoutCategory.Name,
+																			Cat = loadoutCategory.Cat ?? loadoutCategory.Name,
+																			SlotIndex = loadoutCategory.SlotIndex,
 																			TargetPips = j + 1
 																		});
 																	}
@@ -781,7 +818,7 @@ public sealed class LoadoutForm : Form
 																	{
 																		int num16 = num6 + Sc(8, scale) + ((num15 > 0) ? (num14 + Sc(4, scale)) : 0);
 																		Rectangle rectangle2 = new Rectangle(num16, num13, num14, num3);
-																		bool flag2 = Loadout.CanStep(state, loadoutCategory.Name, num15);
+																		bool flag2 = loadoutCategory.SlotIndex >= 0 ? Loadout.CanStepSlot(state, loadoutCategory.SlotIndex, num15) : Loadout.CanStep(state, loadoutCategory.Name, num15);
 																		g.DrawRectangle(flag2 ? val11 : val9, rectangle2);
 																		string text2 = ((num15 < 0) ? "-" : "+");
 																		SizeF sizeF = g.MeasureString(text2, ui.Body);
@@ -789,7 +826,8 @@ public sealed class LoadoutForm : Form
 																		pipHits.Add(new PipHit
 																		{
 																			Rect = rectangle2,
-																			Cat = loadoutCategory.Name,
+																			Cat = loadoutCategory.Cat ?? loadoutCategory.Name,
+																			SlotIndex = loadoutCategory.SlotIndex,
 																			Delta = num15
 																		});
 																	}
@@ -804,7 +842,8 @@ public sealed class LoadoutForm : Form
 																pipHits.Add(new PipHit
 																{
 																	Rect = rectangle3,
-																	Cat = loadoutCategory.Name,
+																	Cat = loadoutCategory.Cat ?? loadoutCategory.Name,
+																	SlotIndex = loadoutCategory.SlotIndex,
 																	IsPowerToggle = true
 																});
 															}
@@ -881,6 +920,7 @@ public sealed class LoadoutForm : Form
 		{
 			return;
 		}
+		p = new Point(p.X - pipPanel.AutoScrollPosition.X, p.Y - pipPanel.AutoScrollPosition.Y);
 		foreach (PipHit pipHit in pipHits)
 		{
 			if (!pipHit.Rect.Contains(p))
@@ -889,19 +929,21 @@ public sealed class LoadoutForm : Form
 			}
 			if (pipHit.IsPowerToggle)
 			{
-				if (Loadout.ToggleCategoryPower(state, pipHit.Cat))
+				bool changed = pipHit.SlotIndex >= 0 ? Loadout.ToggleSplitSlot(state, pipHit.SlotIndex) : Loadout.ToggleCategoryPower(state, pipHit.Cat);
+				if (changed)
 				{
 					RefreshAll();
 				}
 			}
 			else if (pipHit.TargetPips > 0)
 			{
-				if (Loadout.SetCategoryPips(state, pipHit.Cat, pipHit.TargetPips))
+				bool changed = pipHit.SlotIndex >= 0 ? Loadout.SetSlotPips(state, pipHit.SlotIndex, pipHit.TargetPips) : Loadout.SetCategoryPips(state, pipHit.Cat, pipHit.TargetPips);
+				if (changed)
 				{
 					RefreshAll();
 				}
 			}
-			else if (Loadout.StepPips(state, pipHit.Cat, pipHit.Delta))
+			else if (pipHit.SlotIndex >= 0 ? Loadout.StepSlotPips(state, pipHit.SlotIndex, pipHit.Delta) : Loadout.StepPips(state, pipHit.Cat, pipHit.Delta))
 			{
 				RefreshAll();
 			}
@@ -1001,6 +1043,30 @@ public sealed class LoadoutForm : Form
 		RefreshAll();
 	}
 
+
+	private int PipColumnWidth(float scale, int count)
+	{
+		int minCol = Sc(78, scale);
+		int stableWidth = Math.Max(1, ((Control)pipPanel).Width);
+		int fitCol = Math.Max(1, (stableWidth - Sc(16, scale)) / Math.Max(1, count));
+		return Math.Max(minCol, Math.Min(Sc(128, scale), fitCol));
+	}
+
+	private void UpdatePipScroll()
+	{
+		if (pipPanel == null || ((Control)pipPanel).IsDisposed)
+		{
+			return;
+		}
+		float scale = ((Control)pipPanel).DeviceDpi / 96f * ((float)ui.TextScale / 100f);
+		int count = state == null ? 0 : Loadout.DisplayColumns(state).Count;
+		int contentW = count <= 0 ? 0 : Sc(16, scale) + PipColumnWidth(scale, count) * count;
+		if (pipPanel.AutoScrollMinSize.Width != contentW || pipPanel.AutoScrollMinSize.Height != 0)
+		{
+			pipPanel.AutoScrollMinSize = new Size(contentW, 0);
+		}
+	}
+
 	private void RefreshAll()
 	{
 		if (state == null)
@@ -1016,6 +1082,7 @@ public sealed class LoadoutForm : Form
 		((Control)lCooling).ForeColor = LevelCol(readouts.Cooling.Level);
 		((Control)lLife).Text = readouts.Life.Text;
 		((Control)lLife).ForeColor = LevelCol(readouts.Life.Level);
+		UpdatePipScroll();
 		((Control)pipPanel).Invalidate();
 		int selectedIndex = ((ListControl)slotList).SelectedIndex;
 		slotList.BeginUpdate();
@@ -1073,23 +1140,41 @@ public sealed class LoadoutForm : Form
 		//IL_04ce: Expected O, but got Unknown
 		LoadoutSlot s = SelectedSlot();
 		loadingUi = true;
-		cSwap.Items.Clear();
-		currentSwaps.Clear();
 		((Control)modFlow).Controls.Clear();
 		((Control)qualFlow).Controls.Clear();
 		if (s == null)
 		{
+			cSwap.BeginUpdate();
+			cSwap.Items.Clear();
+			cSwap.EndUpdate();
+			currentSwaps.Clear();
+			loadedSwapLabels.Clear();
 			((Control)tPartInfo).Text = "";
 			loadingUi = false;
 			return;
 		}
 		currentSwaps = Loadout.SwapList(game.LoadoutPlan, s);
-		cSwap.Items.Add((object)"(empty)");
+		List<string> swapLabels = new List<string> { "(empty)" };
+		foreach (JsonElement swap in currentSwaps)
+		{
+			swapLabels.Add(Loadout.ItemName(swap));
+		}
+		bool sameSwaps = swapLabels.Count == loadedSwapLabels.Count && swapLabels.SequenceEqual(loadedSwapLabels);
+		if (!sameSwaps)
+		{
+			cSwap.BeginUpdate();
+			cSwap.Items.Clear();
+			foreach (string label in swapLabels)
+			{
+				cSwap.Items.Add((object)label);
+			}
+			cSwap.EndUpdate();
+			loadedSwapLabels = swapLabels;
+		}
 		int selectedIndex = 0;
 		string text = (s.Item.HasValue ? J.Str(s.Item.Value, "u") : "");
 		for (int i = 0; i < currentSwaps.Count; i++)
 		{
-			cSwap.Items.Add((object)Loadout.ItemName(currentSwaps[i]));
 			if (text != "" && J.Str(currentSwaps[i], "u") == text)
 			{
 				selectedIndex = i + 1;
@@ -1102,13 +1187,27 @@ public sealed class LoadoutForm : Form
 			int slotIndex = s.N;
 			((Control)toggle).Click += delegate
 			{
-				if (Loadout.SetSlotEnabled(state, slotIndex, !s.Enabled))
+				if (s.Type == "PowerPlant" ? Loadout.SetSlotEnabled(state, slotIndex, !s.Enabled) : Loadout.ToggleSplitSlot(state, slotIndex))
 				{
 					RefreshAll();
 				}
 			};
 			((Control)modFlow).Controls.Add((Control)(object)ui.MakeLabel(s.Type == "Cooler" ? "This cooler:" : "This power plant:"));
 			((Control)modFlow).Controls.Add((Control)(object)toggle);
+		}
+		if (s.Type == "WeaponMining")
+		{
+			Button miningToggle = ui.MakeButton(s.Enabled && !Loadout.IsCategoryPoweredOff(state, "Mining") ? "Turn OFF" : "Turn ON", primary: s.Enabled, 110, 28);
+			int miningIndex = s.N;
+			((Control)miningToggle).Click += delegate
+			{
+				if (Loadout.ToggleSplitSlot(state, miningIndex))
+				{
+					RefreshAll();
+				}
+			};
+			((Control)modFlow).Controls.Add((Control)(object)ui.MakeLabel("This mining head:"));
+			((Control)modFlow).Controls.Add((Control)(object)miningToggle);
 		}
 		if (s.Type == "WeaponMining" && s.Modules.Count > 0)
 		{
