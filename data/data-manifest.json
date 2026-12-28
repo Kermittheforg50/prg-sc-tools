@@ -1,14 +1,14 @@
 {
   "_help": "SC Tools 3.0.0 live data manifest. SC Tools compares each file's sha256 on startup and auto-pulls updated JSON files.",
-  "updated": "2026-12-21",
+  "updated": "2026-12-28",
   "files": {
     "hangar-comes-with.json": {
       "sha256": "1eaba61160a9e5d660ff74b5e33bee71b398141b9604fbf3a30b25959af7ebdd",
       "updated": "2026-12-21"
     },
     "loadout-planner.json": {
-      "sha256": "3805ea12a5fc20568e623d93d38309ad3b1ac87fcd828ecb4873f10a56b8b3f7",
-      "updated": "2026-12-21"
+      "sha256": "d0c407d5cde4166991b0c891923afd225557381a4e911ee8903f47b08528e7c6",
+      "updated": "2026-12-28"
     },
     "loaner-matrix.json": {
       "sha256": "4c93f244599ba7983a5fa3fe6fb95d84cef8202ef1a7e0bf4913aa317691a6d9",
@@ -23,24 +23,24 @@
       "updated": "2026-12-21"
     },
     "ship-loadouts.json": {
-      "sha256": "f5f4b0065db4f6f9b327605fd057c602ed3422ae94aa2702bcb4b06da1cd5a9d",
-      "updated": "2026-12-21"
+      "sha256": "4606590ce1dc6d1bb8588e7b93c29781f0f8fa6362b575f49ff6169c7f6ff9a3",
+      "updated": "2026-12-28"
     },
     "ships-snapshot.json": {
-      "sha256": "e5f78ace4cf6294edc86f05a705b9eea992588dd08db622e8ce935759fa88fc4",
-      "updated": "2026-12-21"
+      "sha256": "8bb11824b2a42e16d5a4957fb631d56399d523e31f8ac82105d621509008d887",
+      "updated": "2026-12-28"
     },
     "uex-prices.json": {
-      "sha256": "3a2a6b0ebf11593b18a79b59f269a8ea21f47a26214db87d195f1a35c1897a57",
-      "updated": "2026-12-21"
+      "sha256": "9e80557722490542f318bc1a980c6f6f7f1ee10700b623e09215c9326340a885",
+      "updated": "2026-12-28"
     },
     "uex-ship-prices.json": {
-      "sha256": "94ef1d3e864c796be8de87f2eea1c7ea0cfa052ecdf6688150c5a2bf3a8e0601",
-      "updated": "2026-12-21"
+      "sha256": "021fdc55b6ca2e219bf5114b15be887a4f9bd613d18355867892d253fb6f5d34",
+      "updated": "2026-12-28"
     },
     "uex-trade-prices.json": {
-      "sha256": "7ac5e03aa217aa2ede82d26b897f5200a44616fd9edceb0f6313f7d9b45dbfef",
-      "updated": "2026-12-21"
+      "sha256": "7731c85cfd63fa97cad8f950d38926570bd6ff8ffa738af7485f8b33bfc6455e",
+      "updated": "2026-12-28"
     },
     "wikelo-item-sources.json": {
       "sha256": "5983eca71c3f85779e40241b03c235e4c7be4f2234a3cd56edff344a4569b93e",
