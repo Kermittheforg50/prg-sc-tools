@@ -41,6 +41,8 @@ public sealed class MainForm : Form
 
 	private readonly HaulingTab haulingTab;
 
+	private readonly RepTab repTab;
+
 	private readonly SettingsTab settingsTab;
 
 	private readonly WhatsNewTab whatsNewTab;
@@ -102,7 +104,7 @@ public sealed class MainForm : Form
 		settings = ToolsConfig.ReadSettings(SettingsStore.SettingsFile(root, "launcher-settings.json"));
 		ui = new UiTheme(root, settings.UiFont, settings.UiTextScale);
 		game = GameData.Load(root);
-		Text = "SC Tools 3.0.3 - Promethean Recovery Group";
+		Text = "SC Tools 3.1.2 - Promethean Recovery Group";
 		StartPosition = (FormStartPosition)1;
 		Rectangle rectangle = ((Screen.PrimaryScreen != null) ? Screen.PrimaryScreen.WorkingArea : new Rectangle(0, 0, 1280, 720));
 		ClientSize = new Size(Math.Min(Math.Max(980, ui.S(980)), rectangle.Width - 40), Math.Min(Math.Max(700, ui.S(700)), rectangle.Height - 60));
@@ -124,7 +126,7 @@ public sealed class MainForm : Form
 			BackColor = UiTheme.Panel,
 			Padding = new Padding(14, 6, 14, 6)
 		};
-		Label val2 = ui.MakeLabel("SC Tools 3.0.3", muted: false, ui.Title);
+		Label val2 = ui.MakeLabel("SC Tools 3.1.2", muted: false, ui.Title);
 		((Control)val2).Location = new Point(14, 4);
 		Label val3 = ui.MakeLabel("Promethean Recovery Group", muted: true, ui.Small);
 		((Control)val3).Location = new Point(18, Math.Max(34, ui.S(34)));
@@ -192,6 +194,12 @@ public sealed class MainForm : Form
 		blueprintsTab = new BlueprintsTab(root, ui, game, settings, log, saveSettings);
 		hangarTab = new HangarTab(root, ui, game, log, settings, saveSettings);
 		haulingTab = new HaulingTab(root, ui, game, () => mainForm.hangarTab.CurrentOwnedRows());
+		repTab = new RepTab(root, ui, game, settings, log, saveSettings);
+		blueprintsTab.OpenRepContract = delegate(string contractId)
+		{
+			ShowTab("rep");
+			return repTab.ShowMissionContract(contractId);
+		};
 		settingsTab = new SettingsTab(root, ui, settings, saveSettings, log);
 		whatsNewTab = new WhatsNewTab(root, ui);
 		creditsTab = new CreditsTab(root, ui, game);
@@ -314,12 +322,13 @@ public sealed class MainForm : Form
 		{
 			mainForm.ApplySavedOverlayStrip(on);
 		};
-		(string, string, int, Control)[] array = new(string, string, int, Control)[8]
+		(string, string, int, Control)[] array = new(string, string, int, Control)[9]
 		{
 			("tools", "Tools", 84, (Control)(object)toolsTab),
 			("blueprints", "Blueprints", 104, (Control)(object)blueprintsTab),
 			("hangar", "Hangar", 90, (Control)(object)hangarTab),
 			("hauling", "Hauling", 92, (Control)(object)haulingTab),
+			("rep", "Rep", 76, (Control)(object)repTab),
 			("log", "Log", 72, (Control)(object)logTab),
 			("settings", "Settings", 94, (Control)(object)settingsTab),
 			("whatsnew", "What's New", 112, (Control)(object)whatsNewTab),
@@ -355,7 +364,7 @@ public sealed class MainForm : Form
 		Controls.Add((Control)(object)val);
 		tray = new NotifyIcon
 		{
-			Text = "SC Tools 3.0.3",
+			Text = "SC Tools 3.1.2",
 			Icon = (Icon ?? SystemIcons.Application),
 			Visible = true
 		};
@@ -431,7 +440,7 @@ public sealed class MainForm : Form
 			}
 		};
 		ShowTab("tools");
-		log("Launcher", "info", "SC Tools 3.0.3 ready. Folder: " + root);
+		log("Launcher", "info", "SC Tools 3.1.2 ready. Folder: " + root);
 		tickTimer = new Timer
 		{
 			Interval = 1000
@@ -474,6 +483,7 @@ public sealed class MainForm : Form
 			hangarTab.ReloadData();
 			blueprintsTab.ReloadData();
 			haulingTab.ReloadData();
+			repTab.OnDataReloaded();
 			dataNote = dataUpdateResult.Message;
 			logTab.Add("Updates", "info", dataUpdateResult.Message);
 			((Control)lblHeaderStatus).Text = "Data updated";
@@ -483,7 +493,7 @@ public sealed class MainForm : Form
 		{
 			dataNote = dataUpdateResult.Message;
 		}
-		AppUpdateCheckResult appUpdateCheckResult = await Updater.CheckAppUpdateAsync("3.0.3");
+		AppUpdateCheckResult appUpdateCheckResult = await Updater.CheckAppUpdateAsync("3.1.2");
 		if (IsDisposed)
 		{
 			return;

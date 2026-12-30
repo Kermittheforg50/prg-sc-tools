@@ -1,0 +1,1542 @@
+[
+ {
+  "file": "adagio-holdings.jpg",
+  "w": 1920,
+  "h": 1080,
+  "variants": [
+   {
+    "name": "2x black-on-white",
+    "text": "ADAGIO HOLDINGS"
+   },
+   {
+    "name": "native grayscale",
+    "text": "ADAGIO HOLDINGS"
+   },
+   {
+    "name": "native inverted grayscale",
+    "text": "ADAGIO HOLDINGS"
+   },
+   {
+    "name": "taller 2x black-on-white",
+    "text": "ADAGIO HOLDINGS"
+   },
+   {
+    "name": "0.75x grayscale",
+    "text": "ADAGIO HOLDINGS"
+   },
+   {
+    "name": "0.5x grayscale",
+    "text": "ADAGIO HOLDINGS"
+   },
+   {
+    "name": "2x inverted",
+    "text": "ADAGIO HOLDINGS"
+   },
+   {
+    "name": "wider native grayscale",
+    "text": "ADAGIO HOLDINGS"
+   },
+   {
+    "name": "tighter 2x black-on-white",
+    "text": "ADAGIO HOLDINGS"
+   }
+  ],
+  "sub": "i STANDING"
+ },
+ {
+  "file": "bounty-hunters-guild.jpg",
+  "w": 1920,
+  "h": 1080,
+  "variants": [
+   {
+    "name": "2x black-on-white",
+    "text": "BOUNTY HUNTERS GUILD"
+   },
+   {
+    "name": "native grayscale",
+    "text": "BOUNTY HUNTERS GUILD"
+   },
+   {
+    "name": "native inverted grayscale",
+    "text": "BOUNTY HUNTERS GUILD"
+   },
+   {
+    "name": "taller 2x black-on-white",
+    "text": "BOUNTY HUNTERS GUILD"
+   },
+   {
+    "name": "0.75x grayscale",
+    "text": "BOUNTY HUNTERS GUILD"
+   },
+   {
+    "name": "0.5x grayscale",
+    "text": "BOUNTY HUNTERS GUILD"
+   },
+   {
+    "name": "2x inverted",
+    "text": "BOUNTY HUNTERS GUILD"
+   },
+   {
+    "name": "wider native grayscale",
+    "text": "BOUNTY HUNTERS GUILD"
+   },
+   {
+    "name": "tighter 2x black-on-white",
+    "text": "BOUNTY HUNTERS GUILD"
+   }
+  ],
+  "sub": "| BOUNTY HUNTING"
+ },
+ {
+  "file": "citizens-for-prosperity.jpg",
+  "w": 1920,
+  "h": 1080,
+  "variants": [
+   {
+    "name": "2x black-on-white",
+    "text": "CITIZENS FOR PROSPERITY"
+   },
+   {
+    "name": "native grayscale",
+    "text": "CITIZENS FOR PROSPERITY"
+   },
+   {
+    "name": "native inverted grayscale",
+    "text": "CITIZENS FOR PROSPERITY"
+   },
+   {
+    "name": "taller 2x black-on-white",
+    "text": "CITIZENS FOR PROSPERITY"
+   },
+   {
+    "name": "0.75x grayscale",
+    "text": "CITIZENS FOR PROSPERITY"
+   },
+   {
+    "name": "0.5x grayscale",
+    "text": "CITIZENS FOR PROSPERITY"
+   },
+   {
+    "name": "2x inverted",
+    "text": "CITIZENS FOR PROSPERITY"
+   },
+   {
+    "name": "wider native grayscale",
+    "text": "CITIZENS FOR PROSPERITY"
+   },
+   {
+    "name": "tighter 2x black-on-white",
+    "text": "CITIZENS FOR PROSPERITY"
+   }
+  ],
+  "sub": "| STANDING"
+ },
+ {
+  "file": "covalex.jpg",
+  "w": 1920,
+  "h": 1080,
+  "variants": [
+   {
+    "name": "2x black-on-white",
+    "text": "COVALEX"
+   },
+   {
+    "name": "native grayscale",
+    "text": "COVALEX"
+   },
+   {
+    "name": "native inverted grayscale",
+    "text": "COVALEX"
+   },
+   {
+    "name": "taller 2x black-on-white",
+    "text": "COVALEX"
+   },
+   {
+    "name": "0.75x grayscale",
+    "text": "COVALEX"
+   },
+   {
+    "name": "0.5x grayscale",
+    "text": "COVALEX"
+   },
+   {
+    "name": "2x inverted",
+    "text": "COVALEX"
+   },
+   {
+    "name": "wider native grayscale",
+    "text": "COVALEX"
+   },
+   {
+    "name": "tighter 2x black-on-white",
+    "text": "COVALEX"
+   }
+  ],
+  "sub": "i HAULING"
+ },
+ {
+  "file": "eckhart-security.jpg",
+  "w": 1920,
+  "h": 1080,
+  "variants": [
+   {
+    "name": "2x black-on-white",
+    "text": "ECKHART SECURITY"
+   },
+   {
+    "name": "native grayscale",
+    "text": "ECKHART SECURITY"
+   },
+   {
+    "name": "native inverted grayscale",
+    "text": "ECKHART SECURITY"
+   },
+   {
+    "name": "taller 2x black-on-white",
+    "text": "ECKHART SECURITY"
+   },
+   {
+    "name": "0.75x grayscale",
+    "text": "ECKHART SECURITY"
+   },
+   {
+    "name": "0.5x grayscale",
+    "text": "ECKHART SECURITY"
+   },
+   {
+    "name": "2x inverted",
+    "text": "ECKHART SECURITY"
+   },
+   {
+    "name": "wider native grayscale",
+    "text": "ECKHART SECURITY"
+   },
+   {
+    "name": "tighter 2x black-on-white",
+    "text": "ECKHART SECURITY"
+   }
+  ],
+  "sub": "| SECURITY"
+ },
+ {
+  "file": "headhunters.jpg",
+  "w": 1920,
+  "h": 1080,
+  "variants": [
+   {
+    "name": "2x black-on-white",
+    "text": "HEADHUNTERS"
+   },
+   {
+    "name": "native grayscale",
+    "text": "HEADHUNTERS"
+   },
+   {
+    "name": "native inverted grayscale",
+    "text": "HEADHUNTERS"
+   },
+   {
+    "name": "taller 2x black-on-white",
+    "text": "HEADHUNTERS"
+   },
+   {
+    "name": "0.75x grayscale",
+    "text": "HEADHUNTERS"
+   },
+   {
+    "name": "0.5x grayscale",
+    "text": "HEADHUNTERS"
+   },
+   {
+    "name": "2x inverted",
+    "text": "HEADHUNTERS"
+   },
+   {
+    "name": "wider native grayscale",
+    "text": "HEADHUNTERS"
+   },
+   {
+    "name": "tighter 2x black-on-white",
+    "text": "HEADHUNTERS"
+   }
+  ],
+  "sub": "i STANDING"
+ },
+ {
+  "file": "hockrow-agency.jpg",
+  "w": 1920,
+  "h": 1080,
+  "variants": [
+   {
+    "name": "2x black-on-white",
+    "text": "HOCKROW AGENCY"
+   },
+   {
+    "name": "native grayscale",
+    "text": "HOCKROW AGENCY"
+   },
+   {
+    "name": "native inverted grayscale",
+    "text": "HOCKROW AGENCY"
+   },
+   {
+    "name": "taller 2x black-on-white",
+    "text": "HOCKROW AGENCY"
+   },
+   {
+    "name": "0.75x grayscale",
+    "text": "HOCKROW AGENCY"
+   },
+   {
+    "name": "0.5x grayscale",
+    "text": "HOCKROW AGENCY"
+   },
+   {
+    "name": "2x inverted",
+    "text": "HOCKROW AGENCY"
+   },
+   {
+    "name": "wider native grayscale",
+    "text": "HOCKROW AGENCY"
+   },
+   {
+    "name": "tighter 2x black-on-white",
+    "text": "HOCKROW AGENCY"
+   }
+  ],
+  "sub": "i STANOING"
+ },
+ {
+  "file": "intersec-defense-solutions.jpg",
+  "w": 1920,
+  "h": 1080,
+  "variants": [
+   {
+    "name": "2x black-on-white",
+    "text": "INTERSEC DEFENSE SOLUTIONS"
+   },
+   {
+    "name": "native grayscale",
+    "text": "INTERSEC DEFENSE SOLUTIONS"
+   },
+   {
+    "name": "native inverted grayscale",
+    "text": "INTERSEC DEFENSE SOLUTIONS"
+   },
+   {
+    "name": "taller 2x black-on-white",
+    "text": "INTERSEC DEFENSE SOLUTIONS"
+   },
+   {
+    "name": "0.75x grayscale",
+    "text": "INTERSEC DEFENSE SOLUTIONS"
+   },
+   {
+    "name": "0.5x grayscale",
+    "text": "INTERSEC DEFENSE SOLUTIONS"
+   },
+   {
+    "name": "2x inverted",
+    "text": "INTERSEC DEFENSE SOLUTIONS"
+   },
+   {
+    "name": "wider native grayscale",
+    "text": "INTERSEC DEFENSE SOLUTIONS"
+   },
+   {
+    "name": "tighter 2x black-on-white",
+    "text": "INTERSEC DEFENSE SOLUTIONS"
+   }
+  ],
+  "sub": "| STANDING"
+ },
+ {
+  "file": "ling-family-hauling.jpg",
+  "w": 1920,
+  "h": 1080,
+  "variants": [
+   {
+    "name": "2x black-on-white",
+    "text": "LING FAMILY HAULING"
+   },
+   {
+    "name": "native grayscale",
+    "text": "LING FAMILY HAULING"
+   },
+   {
+    "name": "native inverted grayscale",
+    "text": "LING FAMILY HAULING"
+   },
+   {
+    "name": "taller 2x black-on-white",
+    "text": "LING FAMILY HAULING"
+   },
+   {
+    "name": "0.75x grayscale",
+    "text": "LING FAMILY HAULING"
+   },
+   {
+    "name": "0.5x grayscale",
+    "text": "LING FAMILY HAULING"
+   },
+   {
+    "name": "2x inverted",
+    "text": "LING FAMILY HAULING"
+   },
+   {
+    "name": "wider native grayscale",
+    "text": "LING FAMILY HAULING"
+   },
+   {
+    "name": "tighter 2x black-on-white",
+    "text": "LING FAMILY HAULING"
+   }
+  ],
+  "sub": "! HAULING"
+ },
+ {
+  "file": "northrock-service-group.jpg",
+  "w": 1920,
+  "h": 1080,
+  "variants": [
+   {
+    "name": "2x black-on-white",
+    "text": "NORTHROCK SERVICE GROUP"
+   },
+   {
+    "name": "native grayscale",
+    "text": "NORTHROCK SERVICE GROUP"
+   },
+   {
+    "name": "native inverted grayscale",
+    "text": "NORTHROCK SERVICE GROUP"
+   },
+   {
+    "name": "taller 2x black-on-white",
+    "text": "NORTHROCK SERVICE GROUP"
+   },
+   {
+    "name": "0.75x grayscale",
+    "text": "NORTHROCK SERVICE GROUP"
+   },
+   {
+    "name": "0.5x grayscale",
+    "text": "NORTHROCK SERVICE GROUP"
+   },
+   {
+    "name": "2x inverted",
+    "text": "NORTHROCK SERVICE GROUP"
+   },
+   {
+    "name": "wider native grayscale",
+    "text": "NORTHROCK SERVICE GROUP"
+   },
+   {
+    "name": "tighter 2x black-on-white",
+    "text": "NORTHROCK SERVICE GROUP"
+   }
+  ],
+  "sub": "i BOUNTY HUNTING"
+ },
+ {
+  "file": "recco-battaglia.jpg",
+  "w": 1920,
+  "h": 1080,
+  "variants": [
+   {
+    "name": "2x black-on-white",
+    "text": "RECCO BATTAGLIA"
+   },
+   {
+    "name": "native grayscale",
+    "text": "RECCO BATTAGLIA"
+   },
+   {
+    "name": "native inverted grayscale",
+    "text": "RECCO BATTAGLIA"
+   },
+   {
+    "name": "taller 2x black-on-white",
+    "text": "RECCO BATTAGLIA"
+   },
+   {
+    "name": "0.75x grayscale",
+    "text": "RECCO BATTAGLIA"
+   },
+   {
+    "name": "0.5x grayscale",
+    "text": "RECCO BATTAGLIA"
+   },
+   {
+    "name": "2x inverted",
+    "text": "RECCO BATTAGLIA"
+   },
+   {
+    "name": "wider native grayscale",
+    "text": "RECCO BATTAGLIA"
+   },
+   {
+    "name": "tighter 2x black-on-white",
+    "text": "RECCO BATTAGLIA"
+   }
+  ],
+  "sub": "i STANDING"
+ },
+ {
+  "file": "shubin-interstellar.jpg",
+  "w": 1920,
+  "h": 1080,
+  "variants": [
+   {
+    "name": "2x black-on-white",
+    "text": "SHUBIN INTERSTELLAR"
+   },
+   {
+    "name": "native grayscale",
+    "text": "SHUBIN INTERSTELLAR"
+   },
+   {
+    "name": "native inverted grayscale",
+    "text": "SHUBIN INTERSTELLAR"
+   },
+   {
+    "name": "taller 2x black-on-white",
+    "text": "SHUBIN INTERSTELLAR"
+   },
+   {
+    "name": "0.75x grayscale",
+    "text": "SHUBIN INTERSTELLAR"
+   },
+   {
+    "name": "0.5x grayscale",
+    "text": "SHUBIN INTERSTELLAR"
+   },
+   {
+    "name": "2x inverted",
+    "text": "SHUBIN INTERSTELLAR"
+   },
+   {
+    "name": "wider native grayscale",
+    "text": "SHUBIN INTERSTELLAR"
+   },
+   {
+    "name": "tighter 2x black-on-white",
+    "text": "SHUBIN INTERSTELLAR"
+   }
+  ],
+  "sub": "i STANDING"
+ },
+ {
+  "file": "united-wayfarers-club.jpg",
+  "w": 1920,
+  "h": 1080,
+  "variants": [
+   {
+    "name": "2x black-on-white",
+    "text": "UNITED WAYFARERS CLUB"
+   },
+   {
+    "name": "native grayscale",
+    "text": "UNITED WAYFARERS CLUB"
+   },
+   {
+    "name": "native inverted grayscale",
+    "text": "UNITED WAYFARERS CLUB"
+   },
+   {
+    "name": "taller 2x black-on-white",
+    "text": "UNITED WAYFARERS CLUB"
+   },
+   {
+    "name": "0.75x grayscale",
+    "text": "UNITED WAYFARERS CLUB"
+   },
+   {
+    "name": "0.5x grayscale",
+    "text": "UNITED WAYFARERS CLUB"
+   },
+   {
+    "name": "2x inverted",
+    "text": "UNITED WAYFARERS CLUB"
+   },
+   {
+    "name": "wider native grayscale",
+    "text": "UNITED WAYFARERS CLUB"
+   },
+   {
+    "name": "tighter 2x black-on-white",
+    "text": "UNITED WAYFARERS CLUB"
+   }
+  ],
+  "sub": "i STANDING"
+ },
+ {
+  "file": "vaughn.jpg",
+  "w": 1920,
+  "h": 1080,
+  "variants": [
+   {
+    "name": "2x black-on-white",
+    "text": "VAUGHN"
+   },
+   {
+    "name": "native grayscale",
+    "text": "VAUGHN"
+   },
+   {
+    "name": "native inverted grayscale",
+    "text": "VAUGHN"
+   },
+   {
+    "name": "taller 2x black-on-white",
+    "text": "VAUGHN"
+   },
+   {
+    "name": "0.75x grayscale",
+    "text": "VAUGHN"
+   },
+   {
+    "name": "0.5x grayscale",
+    "text": "VAUGHN"
+   },
+   {
+    "name": "2x inverted",
+    "text": "VAUGHN"
+   },
+   {
+    "name": "wider native grayscale",
+    "text": "VAUGHN"
+   },
+   {
+    "name": "tighter 2x black-on-white",
+    "text": "VAUGHN"
+   }
+  ],
+  "sub": "i STANDING"
+ },
+ {
+  "file": "ultrawide/uw_01_f3fe7a0c.jpg",
+  "w": 3440,
+  "h": 1440,
+  "variants": [
+   {
+    "name": "2x black-on-white",
+    "text": "ECKHART SECURITY"
+   },
+   {
+    "name": "native grayscale",
+    "text": "ECKHART SECURITY"
+   },
+   {
+    "name": "native inverted grayscale",
+    "text": "ECKHART SECURITY"
+   },
+   {
+    "name": "taller 2x black-on-white",
+    "text": "ECKHART SECURITY"
+   },
+   {
+    "name": "0.75x grayscale",
+    "text": "ECKHART SECURITY"
+   },
+   {
+    "name": "0.5x grayscale",
+    "text": "ECKHART SECURITY"
+   },
+   {
+    "name": "2x inverted",
+    "text": "ECKHART SECURITY"
+   },
+   {
+    "name": "wider native grayscale",
+    "text": "ECKHART SECURITY"
+   },
+   {
+    "name": "tighter 2x black-on-white",
+    "text": "ECKHART SECURITY"
+   }
+  ],
+  "sub": "| STANDING"
+ },
+ {
+  "file": "ultrawide/uw_02_24f9d114.jpg",
+  "w": 3440,
+  "h": 1440,
+  "variants": [
+   {
+    "name": "2x black-on-white",
+    "text": "SHUBIN INTERSTELLAR"
+   },
+   {
+    "name": "native grayscale",
+    "text": "SHUBIN INTERSTELLAR"
+   },
+   {
+    "name": "native inverted grayscale",
+    "text": "SHUBIN INTERSTELLAR"
+   },
+   {
+    "name": "taller 2x black-on-white",
+    "text": "SHUBIN INTERSTELLAR"
+   },
+   {
+    "name": "0.75x grayscale",
+    "text": "SHUBIN INTERSTELLAR"
+   },
+   {
+    "name": "0.5x grayscale",
+    "text": "SHUBIN INTERSTELLAR"
+   },
+   {
+    "name": "2x inverted",
+    "text": "SHUBIN INTERSTELLAR"
+   },
+   {
+    "name": "wider native grayscale",
+    "text": "SHUBIN INTERSTELLAR"
+   },
+   {
+    "name": "tighter 2x black-on-white",
+    "text": "SHUBIN INTERSTELLAR"
+   }
+  ],
+  "sub": "i STANDING"
+ },
+ {
+  "file": "ultrawide/uw_03_8ddb9c3e.jpg",
+  "w": 3440,
+  "h": 1440,
+  "variants": [
+   {
+    "name": "2x black-on-white",
+    "text": "RED WIND LINEHAUL"
+   },
+   {
+    "name": "native grayscale",
+    "text": "RED WIND LINEHAUL"
+   },
+   {
+    "name": "native inverted grayscale",
+    "text": "RED WIND LINEHAUL"
+   },
+   {
+    "name": "taller 2x black-on-white",
+    "text": "RED WIND LINEHAUL"
+   },
+   {
+    "name": "0.75x grayscale",
+    "text": "RED WIND LINEHAUL"
+   },
+   {
+    "name": "0.5x grayscale",
+    "text": "RED WIND LINEHAUL"
+   },
+   {
+    "name": "2x inverted",
+    "text": "RED WIND LINEHAUL"
+   },
+   {
+    "name": "wider native grayscale",
+    "text": "RED WIND LINEHAUL"
+   },
+   {
+    "name": "tighter 2x black-on-white",
+    "text": "RED WIND LINEHAUL"
+   }
+  ],
+  "sub": "i STANDING"
+ },
+ {
+  "file": "ultrawide/uw_04_2aea6b53.jpg",
+  "w": 3440,
+  "h": 1440,
+  "variants": [
+   {
+    "name": "2x black-on-white",
+    "text": "RED WIND LINEHAUL"
+   },
+   {
+    "name": "native grayscale",
+    "text": "RED WIND LINEHAUL"
+   },
+   {
+    "name": "native inverted grayscale",
+    "text": "RED WIND LINEHAUL"
+   },
+   {
+    "name": "taller 2x black-on-white",
+    "text": "RED WIND LINEHAUL"
+   },
+   {
+    "name": "0.75x grayscale",
+    "text": "RED WIND LINEHAUL"
+   },
+   {
+    "name": "0.5x grayscale",
+    "text": "RED WIND LINEHAUL"
+   },
+   {
+    "name": "2x inverted",
+    "text": "RED WIND LINEHAUL"
+   },
+   {
+    "name": "wider native grayscale",
+    "text": "RED WIND LINEHAUL"
+   },
+   {
+    "name": "tighter 2x black-on-white",
+    "text": "RED WIND LINEHAUL"
+   }
+  ],
+  "sub": "i STANDING"
+ },
+ {
+  "file": "ultrawide/uw_05_7792d71d.jpg",
+  "w": 3440,
+  "h": 1440,
+  "variants": [
+   {
+    "name": "2x black-on-white",
+    "text": "LING FAMILY HAULING"
+   },
+   {
+    "name": "native grayscale",
+    "text": "LING FAMILY HAULING"
+   },
+   {
+    "name": "native inverted grayscale",
+    "text": "LING FAMILY HAULING"
+   },
+   {
+    "name": "taller 2x black-on-white",
+    "text": "LING FAMILY HAULING"
+   },
+   {
+    "name": "0.75x grayscale",
+    "text": "LING FAMILY HAULING"
+   },
+   {
+    "name": "0.5x grayscale",
+    "text": "LING FAMILY HAULING"
+   },
+   {
+    "name": "2x inverted",
+    "text": "LING FAMILY HAULING"
+   },
+   {
+    "name": "wider native grayscale",
+    "text": "LING FAMILY HAULING"
+   },
+   {
+    "name": "tighter 2x black-on-white",
+    "text": "LING FAMILY HAULING"
+   }
+  ],
+  "sub": "i STANDING"
+ },
+ {
+  "file": "ultrawide/uw_06_e6fde342.jpg",
+  "w": 3440,
+  "h": 1440,
+  "variants": [
+   {
+    "name": "2x black-on-white",
+    "text": "NORTHROCK SERVICE GROUP"
+   },
+   {
+    "name": "native grayscale",
+    "text": "NORTHROCK SERVICE GROUP"
+   },
+   {
+    "name": "native inverted grayscale",
+    "text": "NORTHROCK SERVICE GROUP"
+   },
+   {
+    "name": "taller 2x black-on-white",
+    "text": "NORTHROCK SERVICE GROUP"
+   },
+   {
+    "name": "0.75x grayscale",
+    "text": "NORTHROCK SERVICE GROUP"
+   },
+   {
+    "name": "0.5x grayscale",
+    "text": "NORTHROCK SERVICE GROUP"
+   },
+   {
+    "name": "2x inverted",
+    "text": "NORTHROCK SERVICE GROUP"
+   },
+   {
+    "name": "wider native grayscale",
+    "text": "NORTHROCK SERVICE GROUP"
+   },
+   {
+    "name": "tighter 2x black-on-white",
+    "text": "NORTHROCK SERVICE GROUP"
+   }
+  ],
+  "sub": ": BOUNTY HUNTING"
+ },
+ {
+  "file": "ultrawide/uw_07_cd1870b7.jpg",
+  "w": 3440,
+  "h": 1440,
+  "variants": [
+   {
+    "name": "2x black-on-white",
+    "text": "RAYARI INCORPORATED"
+   },
+   {
+    "name": "native grayscale",
+    "text": "RAYARI INCORPORATED"
+   },
+   {
+    "name": "native inverted grayscale",
+    "text": "RAYARI INCORPORATED"
+   },
+   {
+    "name": "taller 2x black-on-white",
+    "text": "RAYARI INCORPORATED"
+   },
+   {
+    "name": "0.75x grayscale",
+    "text": "RAYARI INCORPORATED"
+   },
+   {
+    "name": "0.5x grayscale",
+    "text": "RAYARI INCORPORATED"
+   },
+   {
+    "name": "2x inverted",
+    "text": "RAYARI INCORPORATED"
+   },
+   {
+    "name": "wider native grayscale",
+    "text": "RAYARI INCORPORATED"
+   },
+   {
+    "name": "tighter 2x black-on-white",
+    "text": "RAYARI INCORPORATED"
+   }
+  ],
+  "sub": "i STANDING"
+ },
+ {
+  "file": "ultrawide/uw_08_d68207ff.jpg",
+  "w": 3440,
+  "h": 1440,
+  "variants": [
+   {
+    "name": "2x black-on-white",
+    "text": "INTERSEC DEFENSE SNILITINNS"
+   },
+   {
+    "name": "native grayscale",
+    "text": "INTERSEC DEFENSE SOLUTIONS"
+   },
+   {
+    "name": "native inverted grayscale",
+    "text": "INTERSEC DEFENSE SOLUTIONS"
+   },
+   {
+    "name": "taller 2x black-on-white",
+    "text": "INTERSEC DEFENSE SOLUTIONS"
+   },
+   {
+    "name": "0.75x grayscale",
+    "text": "INTERSEC DEFENSE SOLUTIONS"
+   },
+   {
+    "name": "0.5x grayscale",
+    "text": "INTERSEC DEFENSE SOLUTIONS"
+   },
+   {
+    "name": "2x inverted",
+    "text": "INTERSEC DEFENSE SOLUTIONS"
+   },
+   {
+    "name": "wider native grayscale",
+    "text": "INTERSEC DEFENSE SOLUTIONS"
+   },
+   {
+    "name": "tighter 2x black-on-white",
+    "text": "INTERSEC DEFENSE SNILITINNS"
+   }
+  ],
+  "sub": "i STANDING"
+ },
+ {
+  "file": "ultrawide/uw_09_152749d9.jpg",
+  "w": 3440,
+  "h": 1440,
+  "variants": [
+   {
+    "name": "2x black-on-white",
+    "text": "HEADHUNTERS"
+   },
+   {
+    "name": "native grayscale",
+    "text": "HEADHUNTERS"
+   },
+   {
+    "name": "native inverted grayscale",
+    "text": "HEADHUNTERS"
+   },
+   {
+    "name": "taller 2x black-on-white",
+    "text": "HEADHUNTERS"
+   },
+   {
+    "name": "0.75x grayscale",
+    "text": "HEADHUNTERS"
+   },
+   {
+    "name": "0.5x grayscale",
+    "text": "HEADHUNTERS"
+   },
+   {
+    "name": "2x inverted",
+    "text": "HEADHUNTERS"
+   },
+   {
+    "name": "wider native grayscale",
+    "text": "HEADHUNTERS"
+   },
+   {
+    "name": "tighter 2x black-on-white",
+    "text": "HEADHUNTERS"
+   }
+  ],
+  "sub": "i STANDING"
+ },
+ {
+  "file": "ultrawide/uw_10_f233e0de.jpg",
+  "w": 3440,
+  "h": 1440,
+  "variants": [
+   {
+    "name": "2x black-on-white",
+    "text": "HEADHUNTERS"
+   },
+   {
+    "name": "native grayscale",
+    "text": "HEADHUNTERS"
+   },
+   {
+    "name": "native inverted grayscale",
+    "text": "HEADHUNTERS"
+   },
+   {
+    "name": "taller 2x black-on-white",
+    "text": "HEADHUNTERS"
+   },
+   {
+    "name": "0.75x grayscale",
+    "text": "HEADHUNTERS"
+   },
+   {
+    "name": "0.5x grayscale",
+    "text": "HEADHUNTERS"
+   },
+   {
+    "name": "2x inverted",
+    "text": "HEADHUNTERS"
+   },
+   {
+    "name": "wider native grayscale",
+    "text": "HEADHUNTERS"
+   },
+   {
+    "name": "tighter 2x black-on-white",
+    "text": "HEADHUNTERS"
+   }
+  ],
+  "sub": "i STANDING"
+ },
+ {
+  "file": "ultrawide/uw_11_39521ac6.jpg",
+  "w": 3440,
+  "h": 1440,
+  "variants": [
+   {
+    "name": "2x black-on-white",
+    "text": "COVALEX"
+   },
+   {
+    "name": "native grayscale",
+    "text": "COVALEX"
+   },
+   {
+    "name": "native inverted grayscale",
+    "text": ""
+   },
+   {
+    "name": "taller 2x black-on-white",
+    "text": ""
+   },
+   {
+    "name": "0.75x grayscale",
+    "text": "COVALEX"
+   },
+   {
+    "name": "0.5x grayscale",
+    "text": "COVALEX"
+   },
+   {
+    "name": "2x inverted",
+    "text": ""
+   },
+   {
+    "name": "wider native grayscale",
+    "text": "COVALEX"
+   },
+   {
+    "name": "tighter 2x black-on-white",
+    "text": "COVALEX"
+   }
+  ],
+  "sub": "i STANDING"
+ },
+ {
+  "file": "ultrawide/uw_12_56e0ef78.jpg",
+  "w": 3440,
+  "h": 1440,
+  "variants": [
+   {
+    "name": "2x black-on-white",
+    "text": "WIKELO EMPORIUM"
+   },
+   {
+    "name": "native grayscale",
+    "text": "WIKELO EMPORIUM"
+   },
+   {
+    "name": "native inverted grayscale",
+    "text": "WIKELO EMPORIUM"
+   },
+   {
+    "name": "taller 2x black-on-white",
+    "text": "WIKELO EMPORIUM"
+   },
+   {
+    "name": "0.75x grayscale",
+    "text": "WIKELO EMPORIUM"
+   },
+   {
+    "name": "0.5x grayscale",
+    "text": "WIKELO EMPORIUM"
+   },
+   {
+    "name": "2x inverted",
+    "text": "WIKELO EMPORIUM"
+   },
+   {
+    "name": "wider native grayscale",
+    "text": "WIKELO EMPORIUM"
+   },
+   {
+    "name": "tighter 2x black-on-white",
+    "text": "WIKELO EMPORIUM"
+   }
+  ],
+  "sub": "i BARTER & TRADE"
+ },
+ {
+  "file": "ultrawide/uw_13_2d0230b0.jpg",
+  "w": 3440,
+  "h": 1440,
+  "variants": [
+   {
+    "name": "2x black-on-white",
+    "text": "VAUGHN"
+   },
+   {
+    "name": "native grayscale",
+    "text": "VAUGHN"
+   },
+   {
+    "name": "native inverted grayscale",
+    "text": "oe"
+   },
+   {
+    "name": "taller 2x black-on-white",
+    "text": "VAUGHN"
+   },
+   {
+    "name": "0.75x grayscale",
+    "text": "VAUGHN"
+   },
+   {
+    "name": "0.5x grayscale",
+    "text": "VAUGHN"
+   },
+   {
+    "name": "2x inverted",
+    "text": "VAUGHN"
+   },
+   {
+    "name": "wider native grayscale",
+    "text": "VAUGHN"
+   },
+   {
+    "name": "tighter 2x black-on-white",
+    "text": "VAUGHN"
+   }
+  ],
+  "sub": "| STANDING"
+ },
+ {
+  "file": "ultrawide/uw_14_d53b8604.jpg",
+  "w": 3440,
+  "h": 1440,
+  "variants": [
+   {
+    "name": "2x black-on-white",
+    "text": "ECKHART SECURITY"
+   },
+   {
+    "name": "native grayscale",
+    "text": "ECKHART SECURITY"
+   },
+   {
+    "name": "native inverted grayscale",
+    "text": "ECKHART SECURITY"
+   },
+   {
+    "name": "taller 2x black-on-white",
+    "text": "ECKHART SECURITY"
+   },
+   {
+    "name": "0.75x grayscale",
+    "text": "ECKHART SECURITY"
+   },
+   {
+    "name": "0.5x grayscale",
+    "text": "ECKHART SECURITY"
+   },
+   {
+    "name": "2x inverted",
+    "text": "ECKHART SECURITY"
+   },
+   {
+    "name": "wider native grayscale",
+    "text": "ECKHART SECURITY"
+   },
+   {
+    "name": "tighter 2x black-on-white",
+    "text": "ECKHART SECURITY"
+   }
+  ],
+  "sub": "| STANDING"
+ },
+ {
+  "file": "ultrawide/uw_15_ba1a65e3.jpg",
+  "w": 3440,
+  "h": 1440,
+  "variants": [
+   {
+    "name": "2x black-on-white",
+    "text": "COVALEX"
+   },
+   {
+    "name": "native grayscale",
+    "text": "COVALEX"
+   },
+   {
+    "name": "native inverted grayscale",
+    "text": "COVALEX"
+   },
+   {
+    "name": "taller 2x black-on-white",
+    "text": "COVALEX"
+   },
+   {
+    "name": "0.75x grayscale",
+    "text": "COVALEX"
+   },
+   {
+    "name": "0.5x grayscale",
+    "text": "COVALEX"
+   },
+   {
+    "name": "2x inverted",
+    "text": "COVALEX"
+   },
+   {
+    "name": "wider native grayscale",
+    "text": "COVALEX"
+   },
+   {
+    "name": "tighter 2x black-on-white",
+    "text": "COVALEX"
+   }
+  ],
+  "sub": "i HAULING"
+ },
+ {
+  "file": "ultrawide/uw_16_df225cda.jpg",
+  "w": 3440,
+  "h": 1440,
+  "variants": [
+   {
+    "name": "2x black-on-white",
+    "text": "CITIZENS FOR PROSPERITY"
+   },
+   {
+    "name": "native grayscale",
+    "text": "CITIZENS FOR PROSPERITY"
+   },
+   {
+    "name": "native inverted grayscale",
+    "text": "CITIZENS FOR PROSPERITY"
+   },
+   {
+    "name": "taller 2x black-on-white",
+    "text": "CITIZENS FOR PROSPERITY"
+   },
+   {
+    "name": "0.75x grayscale",
+    "text": "CITIZENS FOR PROSPERITY"
+   },
+   {
+    "name": "0.5x grayscale",
+    "text": "CITIZENS FOR PROSPERITY"
+   },
+   {
+    "name": "2x inverted",
+    "text": "CITIZENS FOR PROSPERITY"
+   },
+   {
+    "name": "wider native grayscale",
+    "text": "CITIZENS FOR PROSPERITY"
+   },
+   {
+    "name": "tighter 2x black-on-white",
+    "text": "CITIZENS FOR PROSPERITY"
+   }
+  ],
+  "sub": "i STANDING"
+ },
+ {
+  "file": "ultrawide/uw_17_4a1e9db2.jpg",
+  "w": 3440,
+  "h": 1440,
+  "variants": [
+   {
+    "name": "2x black-on-white",
+    "text": "BIT ZEROS"
+   },
+   {
+    "name": "native grayscale",
+    "text": "BIT ZEROS"
+   },
+   {
+    "name": "native inverted grayscale",
+    "text": "BIT ZEROS"
+   },
+   {
+    "name": "taller 2x black-on-white",
+    "text": "BIT ZEROS"
+   },
+   {
+    "name": "0.75x grayscale",
+    "text": "BIT ZEROS"
+   },
+   {
+    "name": "0.5x grayscale",
+    "text": "BIT ZEROS"
+   },
+   {
+    "name": "2x inverted",
+    "text": "BIT ZEROS"
+   },
+   {
+    "name": "wider native grayscale",
+    "text": "BIT ZEROS"
+   },
+   {
+    "name": "tighter 2x black-on-white",
+    "text": "BIT ZEROS"
+   }
+  ],
+  "sub": "i STANDING"
+ },
+ {
+  "file": "ultrawide/uw_18_12382192.jpg",
+  "w": 3440,
+  "h": 1440,
+  "variants": [
+   {
+    "name": "2x black-on-white",
+    "text": "BOUNTY HUNTERS GUIIN"
+   },
+   {
+    "name": "native grayscale",
+    "text": "BOUNTY HUNTERS GUILD"
+   },
+   {
+    "name": "native inverted grayscale",
+    "text": "BOUNTY HUNTERS GUILD"
+   },
+   {
+    "name": "taller 2x black-on-white",
+    "text": "BOUNTY HUNTERS GUILD"
+   },
+   {
+    "name": "0.75x grayscale",
+    "text": "BOUNTY HUNTERS GUILD"
+   },
+   {
+    "name": "0.5x grayscale",
+    "text": "BOUNTY HUNTERS GUILD"
+   },
+   {
+    "name": "2x inverted",
+    "text": "BOUNTY HUNTERS GUILD"
+   },
+   {
+    "name": "wider native grayscale",
+    "text": "BOUNTY HUNTERS GUILD"
+   },
+   {
+    "name": "tighter 2x black-on-white",
+    "text": "BOUNTY HUNTERS GUIIN"
+   }
+  ],
+  "sub": "i BOUNTY HUNTING"
+ },
+ {
+  "file": "ultrawide/uw_19_07c41381.jpg",
+  "w": 3440,
+  "h": 1440,
+  "variants": [
+   {
+    "name": "2x black-on-white",
+    "text": "BOUNTY HUNTERS GUIIN"
+   },
+   {
+    "name": "native grayscale",
+    "text": "BOUNTY HUNTERS GUILD"
+   },
+   {
+    "name": "native inverted grayscale",
+    "text": "BOUNTY HUNTERS GUILD"
+   },
+   {
+    "name": "taller 2x black-on-white",
+    "text": "BOUNTY HUNTERS GUILD"
+   },
+   {
+    "name": "0.75x grayscale",
+    "text": "BOUNTY HUNTERS GUILD"
+   },
+   {
+    "name": "0.5x grayscale",
+    "text": "BOUNTY HUNTERS GUILD"
+   },
+   {
+    "name": "2x inverted",
+    "text": "BOUNTY HUNTERS GUILD"
+   },
+   {
+    "name": "wider native grayscale",
+    "text": "BOUNTY HUNTERS GUILD"
+   },
+   {
+    "name": "tighter 2x black-on-white",
+    "text": "BOUNTY HUNTERS GUIIN"
+   }
+  ],
+  "sub": "i BOUNTY HUNTING"
+ },
+ {
+  "file": "ultrawide/uw_20_c4b3c763.jpg",
+  "w": 3440,
+  "h": 1440,
+  "variants": [
+   {
+    "name": "2x black-on-white",
+    "text": "HOCKROW AGENCY"
+   },
+   {
+    "name": "native grayscale",
+    "text": "HOCKROW AGENCY"
+   },
+   {
+    "name": "native inverted grayscale",
+    "text": "HOCKROW AGENCY"
+   },
+   {
+    "name": "taller 2x black-on-white",
+    "text": "HOCKROW AGENCY"
+   },
+   {
+    "name": "0.75x grayscale",
+    "text": "HOCKROW AGENCY"
+   },
+   {
+    "name": "0.5x grayscale",
+    "text": "HOCKROW AGENCY"
+   },
+   {
+    "name": "2x inverted",
+    "text": "HOCKROW AGENCY"
+   },
+   {
+    "name": "wider native grayscale",
+    "text": "HOCKROW AGENCY"
+   },
+   {
+    "name": "tighter 2x black-on-white",
+    "text": "HOCKROW AGENCY"
+   }
+  ],
+  "sub": "i STANDING"
+ },
+ {
+  "file": "ultrawide/uw_21_141b19da.jpg",
+  "w": 3440,
+  "h": 1440,
+  "variants": [
+   {
+    "name": "2x black-on-white",
+    "text": "HOCKROW AGENCY"
+   },
+   {
+    "name": "native grayscale",
+    "text": "HOCKROW AGENCY"
+   },
+   {
+    "name": "native inverted grayscale",
+    "text": "HOCKROW AGENCY"
+   },
+   {
+    "name": "taller 2x black-on-white",
+    "text": "HOCKROW AGENCY"
+   },
+   {
+    "name": "0.75x grayscale",
+    "text": "HOCKROW AGENCY"
+   },
+   {
+    "name": "0.5x grayscale",
+    "text": "HOCKROW AGENCY"
+   },
+   {
+    "name": "2x inverted",
+    "text": "HOCKROW AGENCY"
+   },
+   {
+    "name": "wider native grayscale",
+    "text": "HOCKROW AGENCY"
+   },
+   {
+    "name": "tighter 2x black-on-white",
+    "text": "HOCKROW AGENCY"
+   }
+  ],
+  "sub": "i STANDING"
+ }
+]

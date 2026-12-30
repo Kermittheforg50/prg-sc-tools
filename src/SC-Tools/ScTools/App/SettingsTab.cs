@@ -123,7 +123,7 @@ public sealed class SettingsTab : Panel
 		((Control)chkAutoUpd).Location = new Point(14, 14);
 		Button bCheckUpd = ui.MakeButton("Check for updates now", primary: false, 185);
 		((Control)bCheckUpd).Location = new Point(14, 50);
-		Label lblUpdStatus = ui.MakeLabel("Current version: 3.0.3", muted: true, ui.Small);
+		Label lblUpdStatus = ui.MakeLabel("Current version: 3.1.2", muted: true, ui.Small);
 		((Control)lblUpdStatus).Location = new Point(((Control)bCheckUpd).Right + 14, 58);
 		((Control)lblUpdStatus).MaximumSize = new Size(560, 0);
 		((Control)bCheckUpd).Click += async delegate

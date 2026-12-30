@@ -87,7 +87,7 @@ internal static class Program
 			string text3 = Path.Combine(text2, "my-settings");
 			Directory.CreateDirectory(text3);
 			text = Path.Combine(text3, "crash.log");
-			string contents = "==== " + DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss") + " [" + where + (fatal ? ", fatal" : "") + "] SC Tools 3.0.3 ====" + Environment.NewLine + ((ex == null) ? "(no exception details)" : ex.ToString()) + Environment.NewLine + Environment.NewLine;
+			string contents = "==== " + DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss") + " [" + where + (fatal ? ", fatal" : "") + "] SC Tools 3.1.2 ====" + Environment.NewLine + ((ex == null) ? "(no exception details)" : ex.ToString()) + Environment.NewLine + Environment.NewLine;
 			File.AppendAllText(text, contents);
 		}
 		catch

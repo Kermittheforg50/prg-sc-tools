@@ -33,6 +33,8 @@ public sealed class Recipe
 	public List<RecipeIng> Ing = new List<RecipeIng>();
 
 	public List<string> Missions = new List<string>();
+	/// <summary>Rep contract ids for each entry in Missions (same order). An entry can list several ids when the title is shared by contracts from different factions.</summary>
+	public List<List<string>> MissionContractIds = new List<List<string>>();
 
 	public List<string> Gives = new List<string>();
 

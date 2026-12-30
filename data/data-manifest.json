@@ -1,58 +1,78 @@
 {
-  "_help": "SC Tools 3.0.0 live data manifest. SC Tools compares each file's sha256 on startup and auto-pulls updated JSON files.",
-  "updated": "2026-12-28",
+  "_help": "SC Tools 3.1.2 live data manifest. SC Tools compares each file's sha256 on startup and auto-pulls updated JSON files.",
+  "updated": "2026-12-29",
   "files": {
     "hangar-comes-with.json": {
       "sha256": "1eaba61160a9e5d660ff74b5e33bee71b398141b9604fbf3a30b25959af7ebdd",
-      "updated": "2026-12-21"
+      "updated": "2026-12-21",
+      "bytes": 489
     },
     "loadout-planner.json": {
-      "sha256": "d0c407d5cde4166991b0c891923afd225557381a4e911ee8903f47b08528e7c6",
-      "updated": "2026-12-28"
+      "sha256": "8fbfed1628a576ef541d7cce341174df8fef96de8cbfdb86f88c27ad24ed6f5a",
+      "updated": "2026-12-29",
+      "bytes": 477963
     },
     "loaner-matrix.json": {
       "sha256": "4c93f244599ba7983a5fa3fe6fb95d84cef8202ef1a7e0bf4913aa317691a6d9",
-      "updated": "2026-12-21"
+      "updated": "2026-12-21",
+      "bytes": 7131,
+      "gameVersion": "4.10.3-live.13165946"
     },
     "quality-snapshot.json": {
-      "sha256": "4ef94d23630598d948ec7af2670f5a8ba3a17475c832fa1dda43efc407e8ff95",
-      "updated": "2026-12-21"
+      "sha256": "371fab4b342625c42fc36cba872e9a0ff39b815c3b8482446d6a3a7b70667229",
+      "updated": "2026-12-29",
+      "bytes": 923452
     },
     "recipes-snapshot.json": {
-      "sha256": "6c8f81ce22e193b078f9df46348c6aec372fa1dcbacbaf6579185a3eacf78aeb",
-      "updated": "2026-12-21"
+      "sha256": "2f78c65bb55a1b3abf608862da1dbfa69694b85d9b01a77cb242cdc9155e2001",
+      "updated": "2026-12-29",
+      "bytes": 1095447
+    },
+    "rep-contracts.json": {
+      "sha256": "b2b1089abc5234a3cabd73920e62442b0aeb60df516063ac9bc1e5a040b918ba",
+      "updated": "2026-12-29",
+      "bytes": 1982926
     },
     "ship-loadouts.json": {
-      "sha256": "4606590ce1dc6d1bb8588e7b93c29781f0f8fa6362b575f49ff6169c7f6ff9a3",
-      "updated": "2026-12-28"
+      "sha256": "9a49b86e7eeedaeeffdc7b4a9c23a1a497be302cdb8779df8f34f1d0c34b2210",
+      "updated": "2026-12-29",
+      "bytes": 313531
     },
     "ships-snapshot.json": {
-      "sha256": "8bb11824b2a42e16d5a4957fb631d56399d523e31f8ac82105d621509008d887",
-      "updated": "2026-12-28"
+      "sha256": "9d61453429ade2f571412ba3be81ade343c675bda51309d9cfa936fd8ba25f1f",
+      "updated": "2026-12-29",
+      "bytes": 118068
     },
     "uex-prices.json": {
-      "sha256": "9e80557722490542f318bc1a980c6f6f7f1ee10700b623e09215c9326340a885",
-      "updated": "2026-12-28"
+      "sha256": "4b04add05e533e94c7c2af3db9f4239e410b5eb74c7f9488b37b1a903c46bb20",
+      "updated": "2026-12-29",
+      "bytes": 69113
     },
     "uex-ship-prices.json": {
-      "sha256": "021fdc55b6ca2e219bf5114b15be887a4f9bd613d18355867892d253fb6f5d34",
-      "updated": "2026-12-28"
+      "sha256": "c26504e7e3f8d4bcda0080ef7dbd3ea3c6c0da1b6ee36f8ae8efade54a97c9f8",
+      "updated": "2026-12-29",
+      "bytes": 119227
     },
     "uex-trade-prices.json": {
-      "sha256": "7731c85cfd63fa97cad8f950d38926570bd6ff8ffa738af7485f8b33bfc6455e",
-      "updated": "2026-12-28"
+      "sha256": "0dd602f9333088f279e911fd1c33f634d209ae90272d38ff0c0bac4c1630b20a",
+      "updated": "2026-12-29",
+      "bytes": 98369
     },
     "wikelo-item-sources.json": {
       "sha256": "5983eca71c3f85779e40241b03c235e4c7be4f2234a3cd56edff344a4569b93e",
-      "updated": "2026-12-21"
+      "updated": "2026-12-21",
+      "bytes": 11023
     },
     "wikelo-items.json": {
-      "sha256": "1b15bac118b4bb1cf7959ae10b1c685baa37c39fff9cc1307436b73dcf2647fc",
-      "updated": "2026-12-21"
+      "sha256": "76fd255438993c6a10a5b240e2ac0d7eb6c26183e75a5ffdf6ef47face2c7126",
+      "updated": "2026-12-29",
+      "bytes": 58218
     },
     "wikelo-snapshot.json": {
-      "sha256": "49331c44f236f40aad5b2674fdc0f1724c3d7c6889c954d6c9c2a4dcb998005c",
-      "updated": "2026-12-21"
+      "sha256": "1ba5663fc12944c04ac8ff9e1668abbf6a534b0d514edaaf50a3a7b39a20387c",
+      "updated": "2026-12-29",
+      "bytes": 30560
     }
-  }
+  },
+  "gameVersion": "5.0.0-LIVE.13486822"
 }

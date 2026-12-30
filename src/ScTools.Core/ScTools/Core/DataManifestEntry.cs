@@ -7,4 +7,6 @@ public sealed class DataManifestEntry
 	public string Sha256 = "";
 
 	public string Updated = "";
+
+	public string GameVersion = "";
 }

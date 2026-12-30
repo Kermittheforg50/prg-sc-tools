@@ -48,6 +48,7 @@ public static class Blueprints
 			Missions = (from x in J.Arr(e, "missions").Select(J.Text)
 				where x != ""
 				select x).ToList(),
+			MissionContractIds = ReadMissionContractIds(e),
 			Gives = (from x in J.Arr(e, "gives").Select(J.Text)
 				where x != ""
 				select x).ToList(),
@@ -1215,5 +1216,29 @@ public static class Blueprints
 			}
 			return (r.Bp != null && r.Bp.Any((string b) => NameFold.Fold(b).Contains(q))) || Needs(r).Any((RecipeNeed n) => NameFold.Fold(n.Name).Contains(q));
 		}).OrderBy<Recipe, string>((Recipe r) => r.Name, StringComparer.OrdinalIgnoreCase).ToList();
+	}
+
+	private static List<List<string>> ReadMissionContractIds(JsonElement e)
+	{
+		var result = new List<List<string>>();
+		foreach (JsonElement row in J.Arr(e, "missionContractIds"))
+		{
+			var ids = new List<string>();
+			if (row.ValueKind == JsonValueKind.Array)
+			{
+				foreach (JsonElement id in row.EnumerateArray())
+				{
+					string t = J.Text(id);
+					if (t != "") ids.Add(t);
+				}
+			}
+			else
+			{
+				string t = J.Text(row);
+				if (t != "") ids.Add(t);
+			}
+			result.Add(ids);
+		}
+		return result;
 	}
 }

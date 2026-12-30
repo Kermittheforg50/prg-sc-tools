@@ -28,7 +28,7 @@ public static class Updater
 
 	private static readonly HttpClient SharedHttp = CreateClient();
 
-	public static string UserAgent => "SC-Tools/3.0.3";
+	public static string UserAgent => "SC-Tools/3.1.2";
 
 	public static string DataFileRawUrl(string fileName)
 	{
@@ -84,7 +84,7 @@ public static class Updater
 	{
 		AppUpdateInfo appUpdateInfo = new AppUpdateInfo
 		{
-			CurrentVersion = (currentVersion ?? "3.0.3")
+			CurrentVersion = (currentVersion ?? "3.1.2")
 		};
 		if (string.IsNullOrWhiteSpace(json))
 		{
@@ -169,6 +169,7 @@ public static class Updater
 			return dataManifest;
 		}
 		dataManifest.Updated = J.Str(rootElement, "updated");
+		dataManifest.GameVersion = ReadGameVersion(rootElement);
 		JsonElement jsonElement = J.Get(rootElement, "files");
 		if (jsonElement.ValueKind == JsonValueKind.Object)
 		{
@@ -177,14 +178,16 @@ public static class Updater
 				if (IsSafeDataFileName(item.Name))
 				{
 					string text = (J.IsObj(item.Value) ? J.Str(item.Value, "sha256") : J.Text(item.Value));
-					string updated = (J.IsObj(item.Value) ? J.Str(item.Value, "updated") : dataManifest.Updated);
+					string updated = (J.IsObj(item.Value) ? J.Str(item.Value, "updated") : "");
+					string gv = (J.IsObj(item.Value) ? ReadGameVersion(item.Value) : "");
 					if (!string.IsNullOrWhiteSpace(text))
 					{
 						dataManifest.Files.Add(new DataManifestEntry
 						{
 							File = item.Name,
 							Sha256 = text.Trim().ToLowerInvariant(),
-							Updated = updated
+							Updated = ((updated != "") ? updated : dataManifest.Updated),
+							GameVersion = ((gv != "") ? gv : dataManifest.GameVersion)
 						});
 					}
 				}
@@ -203,19 +206,153 @@ public static class Updater
 					}
 					string text3 = J.Str(item2, "sha256").Trim().ToLowerInvariant();
 					string text4 = J.Str(item2, "updated");
+					string gv2 = ReadGameVersion(item2);
 					if (IsSafeDataFileName(text2) && text3 != "")
 					{
 						dataManifest.Files.Add(new DataManifestEntry
 						{
 							File = text2,
 							Sha256 = text3,
-							Updated = ((text4 != "") ? text4 : dataManifest.Updated)
+							Updated = ((text4 != "") ? text4 : dataManifest.Updated),
+							GameVersion = ((gv2 != "") ? gv2 : dataManifest.GameVersion)
 						});
 					}
 				}
 			}
 		}
 		return dataManifest;
+	}
+
+	private static string ReadGameVersion(JsonElement el)
+	{
+		string v = J.Str(el, "gameVersion");
+		if (v == "") v = J.Str(el, "game_version");
+		return v.Trim();
+	}
+
+	public static int CompareGameVersions(string a, string b)
+	{
+		Version va = ParseSemVer(a);
+		Version vb = ParseSemVer(b);
+		int cmp = va.CompareTo(vb);
+		if (cmp != 0)
+		{
+			return cmp;
+		}
+		long ba = ParseBuildNumber(a);
+		long bb = ParseBuildNumber(b);
+		if (ba > 0 && bb > 0)
+		{
+			return ba.CompareTo(bb);
+		}
+		return 0;
+	}
+
+	private static long ParseBuildNumber(string raw)
+	{
+		if (string.IsNullOrWhiteSpace(raw)) return 0;
+		int dot = raw.LastIndexOf('.');
+		if (dot >= 0 && dot + 1 < raw.Length && long.TryParse(raw.Substring(dot + 1).Trim(), out long n))
+		{
+			return n;
+		}
+		return 0;
+	}
+
+	private static bool TryParseManifestDate(string raw, out DateTime dt)
+	{
+		dt = DateTime.MinValue;
+		if (string.IsNullOrWhiteSpace(raw)) return false;
+		string s = raw.Trim();
+		if (s.Length >= 10 && DateTime.TryParseExact(s.Substring(0, 10), "yyyy-MM-dd", System.Globalization.CultureInfo.InvariantCulture, System.Globalization.DateTimeStyles.AssumeUniversal | System.Globalization.DateTimeStyles.AdjustToUniversal, out dt))
+		{
+			return true;
+		}
+		return DateTime.TryParse(s, System.Globalization.CultureInfo.InvariantCulture, System.Globalization.DateTimeStyles.AssumeUniversal | System.Globalization.DateTimeStyles.AdjustToUniversal, out dt);
+	}
+
+	/// <summary>
+	/// Returns true only when remote metadata is strictly newer than local metadata by game version or date.
+	/// Never downgrades newer local data (for example 5.0 local vs 4.10.3 remote).
+	/// </summary>
+	public static bool IsRemoteEntryNewer(string remoteGameVersion, string remoteUpdated, string localGameVersion, string localUpdated)
+	{
+		bool hasRemoteGv = !string.IsNullOrWhiteSpace(remoteGameVersion) && ParseSemVer(remoteGameVersion) > new Version(0, 0, 0);
+		bool hasLocalGv = !string.IsNullOrWhiteSpace(localGameVersion) && ParseSemVer(localGameVersion) > new Version(0, 0, 0);
+		if (hasRemoteGv && hasLocalGv)
+		{
+			int gvCmp = CompareGameVersions(remoteGameVersion, localGameVersion);
+			if (gvCmp < 0) return false;
+			if (gvCmp > 0) return true;
+		}
+
+		bool hasRemoteDate = TryParseManifestDate(remoteUpdated, out DateTime rDate);
+		bool hasLocalDate = TryParseManifestDate(localUpdated, out DateTime lDate);
+		if (hasRemoteDate && hasLocalDate)
+		{
+			return rDate > lDate;
+		}
+
+		// If local has a game version or date and remote cannot prove it is newer, refuse to overwrite.
+		if (hasLocalGv || hasLocalDate)
+		{
+			return false;
+		}
+		// Local has no version or date metadata at all: accept if remote has any version/date metadata.
+		return hasRemoteGv || hasRemoteDate;
+	}
+
+	private static void ReadLocalFileMeta(string dataDir, DataManifest localManifest, string fileName, out string gameVersion, out string updated)
+	{
+		gameVersion = "";
+		updated = "";
+		if (localManifest != null)
+		{
+			DataManifestEntry entry = localManifest.Files.FirstOrDefault((DataManifestEntry f) => string.Equals(f.File, fileName, StringComparison.OrdinalIgnoreCase));
+			if (entry != null)
+			{
+				gameVersion = entry.GameVersion ?? "";
+				updated = entry.Updated ?? "";
+			}
+			if (gameVersion == "") gameVersion = localManifest.GameVersion ?? "";
+			if (updated == "") updated = localManifest.Updated ?? "";
+		}
+		string path = Path.Combine(dataDir, fileName);
+		if (File.Exists(path) && (gameVersion == "" || updated == ""))
+		{
+			try
+			{
+				using JsonDocument doc = J.ParseFile(path);
+				if (doc != null && J.IsObj(doc.RootElement))
+				{
+					string fgv = ReadGameVersion(doc.RootElement);
+					if (fgv != "" && (gameVersion == "" || CompareGameVersions(fgv, gameVersion) > 0))
+						gameVersion = fgv;
+					string fu = J.Str(doc.RootElement, "updated");
+					if (fu == "") fu = J.Str(doc.RootElement, "fetched_at");
+					if (fu == "") fu = J.Str(doc.RootElement, "fetchedAt");
+					if (fu != "" && updated == "")
+						updated = fu;
+				}
+			}
+			catch
+			{
+			}
+		}
+	}
+
+	private static DataManifest LoadLocalDataManifest(string dataDir)
+	{
+		string path = Path.Combine(dataDir, "data-manifest.json");
+		if (!File.Exists(path)) return null;
+		try
+		{
+			return ParseDataManifest(File.ReadAllText(path, Encoding.UTF8));
+		}
+		catch
+		{
+			return null;
+		}
 	}
 
 	public static string ComputeSha256Hex(byte[] bytes)
@@ -256,9 +393,27 @@ public static class Updater
 		{
 			return list;
 		}
+		DataManifest localManifest = LoadLocalDataManifest(dataDir);
 		foreach (DataManifestEntry file in manifest.Files)
 		{
-			if (IsSafeDataFileName(file.File) && !string.IsNullOrWhiteSpace(file.Sha256) && !string.Equals(ComputeSha256Hex(Path.Combine(dataDir, file.File)), file.Sha256.Trim(), StringComparison.OrdinalIgnoreCase))
+			if (!IsSafeDataFileName(file.File) || string.IsNullOrWhiteSpace(file.Sha256))
+			{
+				continue;
+			}
+			string localPath = Path.Combine(dataDir, file.File);
+			if (!File.Exists(localPath))
+			{
+				list.Add(file);
+				continue;
+			}
+			if (string.Equals(ComputeSha256Hex(localPath), file.Sha256.Trim(), StringComparison.OrdinalIgnoreCase))
+			{
+				continue;
+			}
+			ReadLocalFileMeta(dataDir, localManifest, file.File, out string localGv, out string localUpdated);
+			string remoteGv = !string.IsNullOrWhiteSpace(file.GameVersion) ? file.GameVersion : (manifest.GameVersion ?? "");
+			string remoteUpdated = !string.IsNullOrWhiteSpace(file.Updated) ? file.Updated : (manifest.Updated ?? "");
+			if (IsRemoteEntryNewer(remoteGv, remoteUpdated, localGv, localUpdated))
 			{
 				list.Add(file);
 			}
@@ -292,6 +447,10 @@ public static class Updater
 			{
 				return J.Arr(rootElement, "commodities").Any();
 			}
+			if (string.Equals(fileName, "rep-contracts.json", StringComparison.OrdinalIgnoreCase))
+			{
+				return J.Arr(rootElement, "factions").Any();
+			}
 			if (string.Equals(fileName, "ships-snapshot.json", StringComparison.OrdinalIgnoreCase))
 			{
 				return J.Arr(rootElement, "ships").Any();
@@ -312,7 +471,7 @@ public static class Updater
 
 	public static async Task<AppUpdateCheckResult> CheckAppUpdateAsync(string currentVersion = null, CancellationToken ct = default(CancellationToken))
 	{
-		string cur = (string.IsNullOrWhiteSpace(currentVersion) ? "3.0.3" : currentVersion);
+		string cur = (string.IsNullOrWhiteSpace(currentVersion) ? "3.1.2" : currentVersion);
 		try
 		{
 			using HttpRequestMessage req = new HttpRequestMessage(HttpMethod.Get, "https://api.github.com/repos/Kermittheforg50/prg-sc-tools/releases/latest");

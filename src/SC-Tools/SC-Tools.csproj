@@ -13,9 +13,9 @@
     <ImplicitUsings>disable</ImplicitUsings>
     <GenerateAssemblyInfo>true</GenerateAssemblyInfo>
     <ApplicationIcon>app.ico</ApplicationIcon>
-    <Version>3.0.3</Version>
-    <FileVersion>3.0.3.0</FileVersion>
-    <InformationalVersion>3.0.3</InformationalVersion>
+    <Version>3.1.2</Version>
+    <FileVersion>3.1.2.0</FileVersion>
+    <InformationalVersion>3.1.2</InformationalVersion>
     <Product>SC Tools</Product>
     <Company>Promethean Recovery Group</Company>
     <ApplicationHighDpiMode>DpiUnawareGdiScaled</ApplicationHighDpiMode>

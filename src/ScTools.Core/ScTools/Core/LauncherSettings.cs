@@ -21,6 +21,11 @@ public sealed class LauncherSettings
 
 	public bool ScanLogsWhenGameCloses;
 
+	public bool RepLiveLogTracking;
+
+	/// <summary>Save the OCR crops of each Delphi scan to logs/ocr-debug for troubleshooting.</summary>
+	public bool RepSaveOcrDebugCrops;
+
 	public string LogHandle = "";
 
 	public string UiFont = "";

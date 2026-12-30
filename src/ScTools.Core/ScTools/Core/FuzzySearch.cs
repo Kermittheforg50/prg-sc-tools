@@ -6,6 +6,14 @@ namespace ScTools.Core;
 
 public static class FuzzySearch
 {
+	private static readonly char[] TokenSeps = new char[4] { ' ', '-', '_', '/' };
+
+	private static string Compact(string folded)
+	{
+		if (string.IsNullOrEmpty(folded)) return "";
+		return folded.Replace(" ", "").Replace("-", "").Replace("_", "").Replace("/", "");
+	}
+
 	public static List<string> Match(string query, IEnumerable<string> candidates, int maxResults = 25)
 	{
 		return Match(query, candidates, (string x) => x, maxResults);
@@ -22,8 +30,8 @@ public static class FuzzySearch
 		{
 			return items.Take(maxResults).ToList();
 		}
-		string qCompact = text.Replace(" ", "");
-		string[] qWords = text.Split(new char[1] { ' ' }, StringSplitOptions.RemoveEmptyEntries);
+		string qCompact = Compact(text);
+		string[] qWords = text.Split(TokenSeps, StringSplitOptions.RemoveEmptyEntries);
 		List<(int Score, int Len, string Key, T Item)> list = new List<(int Score, int Len, string Key, T Item)>();
 		foreach (T item in items)
 		{
@@ -49,16 +57,38 @@ public static class FuzzySearch
 
 	private static int Score(string q, string qCompact, string[] qWords, string folded)
 	{
-		string text = folded.Replace(" ", "");
-		if (folded == q || text == qCompact)
+		string text = Compact(folded);
+		if (folded == q || (qCompact.Length > 0 && text == qCompact))
 		{
 			return 1000;
 		}
-		if (folded.StartsWith(q, StringComparison.Ordinal) || text.StartsWith(qCompact, StringComparison.Ordinal))
+		if (folded.StartsWith(q, StringComparison.Ordinal) || (qCompact.Length > 0 && text.StartsWith(qCompact, StringComparison.Ordinal)))
 		{
 			return 880;
 		}
-		string[] array = folded.Split(new char[1] { ' ' }, StringSplitOptions.RemoveEmptyEntries);
+		string[] array = folded.Split(TokenSeps, StringSplitOptions.RemoveEmptyEntries);
+		// Separator-normalized token matches: e.g. "k-2", "k 2", "k2" matching token "k2" in "Model-K2 Rifle"
+		if (qCompact.Length >= 2)
+		{
+			for (int i = 0; i < array.Length; i++)
+			{
+				if (array[i] == qCompact)
+				{
+					return 840;
+				}
+			}
+			for (int i = 0; i < array.Length; i++)
+			{
+				if (array[i].StartsWith(qCompact, StringComparison.Ordinal))
+				{
+					return 810;
+				}
+			}
+		}
+		if (folded.IndexOf(q, StringComparison.Ordinal) >= 0)
+		{
+			return 790;
+		}
 		bool flag = true;
 		string[] array2 = qWords;
 		foreach (string value in array2)
@@ -79,9 +109,14 @@ public static class FuzzySearch
 				break;
 			}
 		}
-		if (flag)
+		if (flag && qWords.Length > 0)
 		{
 			return 760;
+		}
+		// Contiguous compact match (e.g. "k2" inside "modelk2rifle") ranks above scattered single-token matches
+		if (qCompact.Length >= 2 && text.IndexOf(qCompact, StringComparison.Ordinal) >= 0)
+		{
+			return 700;
 		}
 		bool flag3 = true;
 		array2 = qWords;
@@ -93,11 +128,11 @@ public static class FuzzySearch
 				break;
 			}
 		}
-		if (flag3)
+		if (flag3 && qWords.Length > 0)
 		{
 			return 660;
 		}
-		if (text.IndexOf(qCompact, StringComparison.Ordinal) >= 0)
+		if (qCompact.Length > 0 && text.IndexOf(qCompact, StringComparison.Ordinal) >= 0)
 		{
 			return 620;
 		}

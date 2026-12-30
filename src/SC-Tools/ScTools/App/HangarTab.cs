@@ -835,6 +835,7 @@ public sealed class HangarTab : Panel
 
 	public void ReloadData()
 	{
+		RefreshOwned();
 		RefreshWhereToBuy();
 	}
 

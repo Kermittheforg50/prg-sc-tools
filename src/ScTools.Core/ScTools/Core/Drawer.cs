@@ -1220,7 +1220,7 @@ public static class Drawer
 		list.Add(Row("Clickable on / off: " + ds.ClickKey));
 		list.Add(Row("In game the drawer is click-through, so the mouse stays yours. Hold the interaction key (or open a menu, so the cursor shows) to click it.", "note"));
 		list.Add(Row("Change the hotkeys, monitor, size and colours on the Settings tab in SC Tools (Drawer section).", "note"));
-		list.Add(Row("SC Tools v3.0.3", "section"));
+		list.Add(Row("SC Tools v3.1.2", "section"));
 		list.Add(Row("Turn the drawer off", "link", "#FFC857", 0, "set-off"));
 		return list;
 	}

@@ -13,7 +13,7 @@ public sealed class WhatsNewTab : Panel
 		Dock = (DockStyle)5;
 		BackColor = UiTheme.Bg;
 		Padding = new Padding(14);
-		Label val = ui.MakeLabel("What's New in SC Tools 3.0.3", muted: false, ui.Name12);
+		Label val = ui.MakeLabel("What's New in SC Tools 3.1.2", muted: false, ui.Name12);
 		((Control)val).Dock = (DockStyle)1;
 		((Control)val).Padding = new Padding(0, 0, 0, 8);
 		TextBox val2 = ui.MakeTextBox(multiline: true, readOnly: true);

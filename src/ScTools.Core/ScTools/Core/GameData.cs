@@ -28,6 +28,8 @@ public sealed class GameData
 
 	public WikeloSourceDb WikeloSources;
 
+	public RepContractsDb RepContracts;
+
 	public static GameData Load(string root)
 	{
 		GameData gameData = new GameData();
@@ -61,5 +63,6 @@ public sealed class GameData
 		}
 		Recipes = Blueprints.LoadRecipes(Root);
 		WikeloSources = Blueprints.LoadWikeloSources(Root);
+		RepContracts = RepDb.Load(Root);
 	}
 }

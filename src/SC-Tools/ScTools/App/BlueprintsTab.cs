@@ -20,6 +20,11 @@ public sealed class BlueprintsTab : Panel
 		public string ItemName = "";
 
 		public string ContractName = "";
+
+		/// <summary>Recipe and mission index for an amber contract row, used to find the linked Rep contract.</summary>
+		public Recipe Recipe;
+
+		public int MissionIndex = -1;
 	}
 
 	private readonly string root;
@@ -34,6 +39,11 @@ public sealed class BlueprintsTab : Panel
 
 	private readonly Action saveSettings;
 
+	/// <summary>Set by MainForm: open Rep -> Missions and select this contract id. Returns false when not found.</summary>
+	public Func<string, bool> OpenRepContract;
+
+	private Recipe shownRecipe;
+
 	private BlueprintData data;
 
 	private RecipeIndex recipes;
@@ -44,7 +54,13 @@ public sealed class BlueprintsTab : Panel
 
 	private TextBox wishInput;
 
-	private TextBox wishDetail;
+	private ListBox wishDetailList;
+
+	private readonly List<DetailEntry> wishDetailEntries = new List<DetailEntry>();
+
+	private TextBox wishNoteBox;
+
+	private Label recFooterLabel;
 
 	private AutocompletePopup acWish;
 
@@ -157,7 +173,9 @@ public sealed class BlueprintsTab : Panel
 			((Control)value).Visible = false;
 			((Control)val2).Controls.Add((Control)(object)value);
 		}
-		Label val4 = ui.MakeLabel("Recipes: " + recipes.Crafting.Count + " crafting, " + recipes.Wikelo.Count + " Wikelo trades" + ((recipes.GameVersion != "") ? (" (Star Citizen Wiki API, " + recipes.GameVersion + ")") : ""), muted: true, ui.Small);
+		Label val4 = ui.MakeLabel("", muted: true, ui.Small);
+		recFooterLabel = val4;
+		UpdateFooterLabel();
 		((Control)val4).Dock = (DockStyle)2;
 		((Control)val4).Padding = new Padding(0, 6, 0, 0);
 		Controls.Add((Control)(object)val2);
@@ -188,11 +206,19 @@ public sealed class BlueprintsTab : Panel
 		Blueprints.SaveData(SettingsStore.SettingsFile(root, "blueprints.json"), data);
 	}
 
+	private void UpdateFooterLabel()
+	{
+		if (recFooterLabel == null || recipes == null) return;
+		((Control)recFooterLabel).Text = "Recipes: " + recipes.Crafting.Count + " crafting, " + recipes.Wikelo.Count + " Wikelo trades" + ((recipes.GameVersion != "") ? (" (Star Citizen Wiki API, " + recipes.GameVersion + ")") : "");
+	}
+
 	private void ReloadRecipes()
 	{
 		recipes = Blueprints.LoadRecipes(root);
 		game.Recipes = recipes;
+		UpdateFooterLabel();
 		RefreshRecipes();
+		RefreshWish();
 		RefreshPinned();
 	}
 
@@ -353,10 +379,28 @@ public sealed class BlueprintsTab : Panel
 		{
 			UpdateWishDetail();
 		};
-		wishDetail = ui.MakeTextBox(multiline: true, readOnly: true);
-		((Control)wishDetail).Dock = (DockStyle)5;
+		Panel wishDetailPanel = new Panel
+		{
+			Dock = (DockStyle)5,
+			BackColor = UiTheme.Bg
+		};
+		wishDetailList = MakeDetailListBox();
+		wishDetailList.DrawItem += (DrawItemEventHandler)delegate(object? s, DrawItemEventArgs e)
+		{
+			DrawDetailItem(wishDetailList, wishDetailEntries, e);
+		};
+		wishDetailList.SelectedIndexChanged += delegate
+		{
+			OnWishDetailClick();
+		};
+		wishNoteBox = ui.MakeTextBox(multiline: true, readOnly: true);
+		((Control)wishNoteBox).Dock = (DockStyle)2;
+		((Control)wishNoteBox).Height = 108;
+		((Control)wishNoteBox).Text = "Pick an item on your wishlist, or type one above and click Add.";
+		((Control)wishDetailPanel).Controls.Add((Control)(object)wishDetailList);
+		((Control)wishDetailPanel).Controls.Add((Control)(object)wishNoteBox);
 		((Control)val4.Panel1).Controls.Add((Control)(object)wishList);
-		((Control)val4.Panel2).Controls.Add((Control)(object)wishDetail);
+		((Control)val4.Panel2).Controls.Add((Control)(object)wishDetailPanel);
 		FlowLayoutPanel val5 = new FlowLayoutPanel
 		{
 			Dock = (DockStyle)2,
@@ -465,29 +509,135 @@ public sealed class BlueprintsTab : Panel
 
 	private void UpdateWishDetail()
 	{
+		wishDetailEntries.Clear();
+		wishDetailList.Items.Clear();
 		WishItem wishItem = SelectedWish();
 		if (wishItem == null)
 		{
-			((Control)wishDetail).Text = "Pick an item on your wishlist, or type one above and click Add.";
+			((Control)wishNoteBox).Text = "Pick an item on your wishlist, or type one above and click Add.";
 			return;
 		}
-		Recipe recipe = recipes.Find(wishItem.Name);
-		List<string> list = new List<string>
+		wishDetailEntries.Add(new DetailEntry
 		{
-			wishItem.Name,
-			"Status: " + (wishItem.Found ? ("Found" + ((wishItem.FoundOn != "") ? (" (" + wishItem.FoundOn + ")") : "")) : "Hunting")
-		};
+			Text = wishItem.Name,
+			Kind = "title"
+		});
+		wishDetailEntries.Add(new DetailEntry
+		{
+			Text = "Status: " + (wishItem.Found ? ("Found" + ((wishItem.FoundOn != "") ? (" (" + wishItem.FoundOn + ")") : "")) : "Hunting"),
+			Kind = wishItem.Found ? "owned" : "muted"
+		});
 		if (wishItem.Note != "")
 		{
-			list.Add("Note: " + wishItem.Note);
+			wishDetailEntries.Add(new DetailEntry
+			{
+				Text = "Note: " + wishItem.Note,
+				Kind = "muted"
+			});
 		}
+		Recipe recipe = recipes.Find(wishItem.Name);
 		if (recipe != null)
 		{
-			list.Add("");
-			list.AddRange(from x in Blueprints.FormatRecipeText(recipe, game.WikeloSources, recipes)
-				select x.Text);
+			List<string> meta = new List<string>();
+			if (recipe.Type != "") meta.Add(recipe.Type);
+			if (recipe.Time > 0) meta.Add("craft time " + Blueprints.FormatCraftTime(recipe.Time));
+			if (recipe.Rep > 0) meta.Add("+" + recipe.Rep + " rep");
+			if (meta.Count > 0)
+			{
+				wishDetailEntries.Add(new DetailEntry { Text = string.Join("  -  ", meta), Kind = "muted" });
+			}
+			List<RecipeNeed> needs = Blueprints.Needs(recipe);
+			if (needs.Count > 0)
+			{
+				wishDetailEntries.Add(new DetailEntry { Text = "Ingredients (click an item for where to find it):", Kind = "info" });
+				foreach (RecipeNeed item in needs)
+				{
+					string text = "  • " + Blueprints.FormatAmount(item.Need, item.Unit) + "  " + item.Name;
+					if (item.MinQ > 0) text = text + "  (Q" + item.MinQ + "+)";
+					if (item.Slots != "") text = text + "  - " + item.Slots;
+					wishDetailEntries.Add(new DetailEntry { Text = text, Kind = "ing", ItemName = item.Name });
+				}
+			}
+			if (recipe.IsDefault)
+			{
+				wishDetailEntries.Add(new DetailEntry { Text = "Everyone has this blueprint from the start.", Kind = "owned" });
+			}
+			if (recipe.Missions.Count > 0)
+			{
+				wishDetailEntries.Add(new DetailEntry
+				{
+					Text = "Contracts that can drop this blueprint (click to open it in Rep > Missions):",
+					Kind = "info"
+				});
+				for (int mi = 0; mi < recipe.Missions.Count; mi++)
+				{
+					string mission = recipe.Missions[mi];
+					wishDetailEntries.Add(new DetailEntry
+					{
+						Text = "  ★ " + mission,
+						Kind = "contract",
+						ContractName = mission,
+						Recipe = recipe,
+						MissionIndex = mi
+					});
+				}
+				if (recipe.MoreMissions > 0)
+				{
+					wishDetailEntries.Add(new DetailEntry { Text = "  and " + recipe.MoreMissions + " more", Kind = "muted" });
+				}
+			}
+			else if (recipe.Origin == "bundled" && !recipe.IsWikelo)
+			{
+				wishDetailEntries.Add(new DetailEntry { Text = "No contract drop listed for this blueprint.", Kind = "muted" });
+			}
+			if (recipe.Note != "")
+			{
+				wishDetailEntries.Add(new DetailEntry { Text = "Note: " + recipe.Note, Kind = "muted" });
+			}
 		}
-		((Control)wishDetail).Text = string.Join(Environment.NewLine, list);
+		wishDetailList.BeginUpdate();
+		foreach (DetailEntry e in wishDetailEntries)
+		{
+			wishDetailList.Items.Add((object)e.Text);
+		}
+		wishDetailList.EndUpdate();
+		((Control)wishNoteBox).Text = "Click any blue ingredient above for where to find it, or any amber contract to open it in Rep > Missions.";
+	}
+
+	private void OnWishDetailClick()
+	{
+		int selectedIndex = ((ListControl)wishDetailList).SelectedIndex;
+		if (selectedIndex < 0 || selectedIndex >= wishDetailEntries.Count)
+		{
+			return;
+		}
+		DetailEntry detailEntry = wishDetailEntries[selectedIndex];
+		if (detailEntry.Kind == "ing" && detailEntry.ItemName != "")
+		{
+			List<string> list = new List<string> { "Where to find: " + detailEntry.ItemName };
+			if (game.WikeloSources != null && game.WikeloSources.Ok)
+			{
+				list.AddRange(game.WikeloSources.LinesFor(detailEntry.ItemName, recipes));
+			}
+			Recipe recipe = recipes.Find(detailEntry.ItemName);
+			if (recipe != null && !recipe.IsWikelo)
+			{
+				list.Add("  Craftable blueprint: " + recipe.Name + (Blueprints.IsOwned(data, recipe.Name) ? " [Owned]" : ""));
+			}
+			if (list.Count == 1)
+			{
+				list.Add("  No additional source note in local data.");
+			}
+			((Control)wishNoteBox).Text = string.Join(Environment.NewLine, list);
+		}
+		else if (detailEntry.Kind == "contract" && detailEntry.ContractName != "" && detailEntry.Recipe != null && OpenRepContract != null)
+		{
+			JumpToRepContract(detailEntry, wishNoteBox);
+		}
+		else if (detailEntry.Kind == "contract" && detailEntry.ContractName != "")
+		{
+			ShowContractDrops(detailEntry, new List<string>(), wishNoteBox);
+		}
 	}
 
 	private Panel BuildRecipes()
@@ -873,16 +1023,19 @@ public sealed class BlueprintsTab : Panel
 		{
 			recDetailEntries.Add(new DetailEntry
 			{
-				Text = "Contracts that can drop this blueprint (click to inspect drops):",
+				Text = "Contracts that can drop this blueprint (click to open it in Rep > Missions):",
 				Kind = "info"
 			});
-			foreach (string mission in recipe.Missions)
+			for (int mi = 0; mi < recipe.Missions.Count; mi++)
 			{
+				string mission = recipe.Missions[mi];
 				recDetailEntries.Add(new DetailEntry
 				{
 					Text = "  ★ " + mission,
 					Kind = "contract",
-					ContractName = mission
+					ContractName = mission,
+					Recipe = recipe,
+					MissionIndex = mi
 				});
 			}
 			if (recipe.MoreMissions > 0)
@@ -916,7 +1069,7 @@ public sealed class BlueprintsTab : Panel
 			recDetailList.Items.Add((object)recDetailEntry.Text);
 		}
 		recDetailList.EndUpdate();
-		((Control)recNoteBox).Text = "Click any blue ingredient above for where to find it, or any amber contract to see every blueprint that contract can drop.";
+		((Control)recNoteBox).Text = "Click any blue ingredient above for where to find it, or any amber contract to open it in Rep > Missions.";
 	}
 
 	private void OnRecDetailClick()
@@ -947,6 +1100,11 @@ public sealed class BlueprintsTab : Panel
 		}
 		else
 		{
+			if (detailEntry.Kind == "contract" && detailEntry.ContractName != "" && detailEntry.Recipe != null && OpenRepContract != null)
+			{
+				JumpToRepContract(detailEntry);
+				return;
+			}
 			if (!(detailEntry.Kind == "contract") || !(detailEntry.ContractName != ""))
 			{
 				return;
@@ -966,6 +1124,46 @@ public sealed class BlueprintsTab : Panel
 			}
 			((Control)recNoteBox).Text = string.Join(Environment.NewLine, list4);
 		}
+	}
+
+	private void JumpToRepContract(DetailEntry entry, TextBox targetNoteBox = null)
+	{
+		TextBox noteBox = targetNoteBox ?? recNoteBox;
+		var db = game?.RepContracts;
+		int idx = entry.MissionIndex >= 0 ? entry.MissionIndex : MissionLinks.IndexOfMission(entry.Recipe, entry.ContractName);
+		var link = MissionLinks.FindContracts(db, entry.Recipe, idx);
+		var lines = new List<string>();
+		if (link.Best == null)
+		{
+			lines.Add("No contract named \"" + entry.ContractName + "\" is in the Rep tracker Missions list.");
+			lines.Add("It may be a mission the Rep catalog does not track (for example a Wikelo trade or an unreleased mission).");
+			ShowContractDrops(entry, lines, noteBox);
+			return;
+		}
+		bool opened = OpenRepContract(link.Best.Id);
+		if (!opened)
+		{
+			lines.Add("Could not open \"" + link.Best.Name + "\" in Rep > Missions.");
+			ShowContractDrops(entry, lines, noteBox);
+		}
+	}
+
+	/// <summary>Old behaviour, kept as the fallback when a contract cannot be linked: list the blueprints it drops.</summary>
+	private void ShowContractDrops(DetailEntry detailEntry, List<string> prefix, TextBox targetNoteBox = null)
+	{
+		string ck = NameFold.Fold(detailEntry.ContractName);
+		List<Recipe> list2 = recipes.Crafting.Where((Recipe rc) => rc.Missions.Any((string m) => NameFold.Fold(m) == ck)).OrderBy<Recipe, string>((Recipe rc) => rc.Name, StringComparer.OrdinalIgnoreCase).ToList();
+		List<string> list3 = new List<string>(prefix);
+		list3.Add("Contract drops for: " + detailEntry.ContractName + " (" + list2.Count + " blueprint(s))");
+		foreach (Recipe item in list2.Take(20))
+		{
+			list3.Add("  • " + item.Name + (Blueprints.IsOwned(data, item.Name) ? " [Owned]" : ""));
+		}
+		if (list2.Count > 20)
+		{
+			list3.Add("  ... and " + (list2.Count - 20) + " more");
+		}
+		((Control)(targetNoteBox ?? recNoteBox)).Text = string.Join(Environment.NewLine, list3);
 	}
 
 	private void OpenRecipeEditor(Recipe existing)
@@ -1259,7 +1457,13 @@ public sealed class BlueprintsTab : Panel
 
 	public void ReloadData()
 	{
+		recipes = game?.Recipes ?? Blueprints.LoadRecipes(root);
+		UpdateFooterLabel();
+		RefreshRecipes();
 		RefreshWikelo();
+		RefreshWish();
+		RefreshPinned();
+		RefreshOwned();
 	}
 
 	private void RefreshWikelo()

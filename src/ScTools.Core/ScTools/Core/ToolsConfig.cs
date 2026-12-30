@@ -14,7 +14,7 @@ public static class ToolsConfig
 {
 	public const string OrgName = "Promethean Recovery Group";
 
-	public const string AppVersion = "3.0.3";
+	public const string AppVersion = "3.1.2";
 
 	public const int UiScaleMin = 85;
 
@@ -189,6 +189,16 @@ public static class ToolsConfig
 				bool valueOrDefault5 = flag.GetValueOrDefault();
 				launcherSettings.ScanLogsWhenGameCloses = valueOrDefault5;
 			}
+			flag = J.Bool(rootElement, "repLiveLogTracking");
+			if (flag.HasValue)
+			{
+				launcherSettings.RepLiveLogTracking = flag.GetValueOrDefault();
+			}
+			flag = J.Bool(rootElement, "repSaveOcrDebugCrops");
+			if (flag.HasValue)
+			{
+				launcherSettings.RepSaveOcrDebugCrops = flag.GetValueOrDefault();
+			}
 			launcherSettings.LogHandle = J.Str(rootElement, "logHandle");
 			launcherSettings.UiFont = J.Str(rootElement, "uiFont");
 			int val = J.Int(rootElement, "uiTextScale", 100);
@@ -281,6 +291,8 @@ public static class ToolsConfig
 			["gameProcessName"] = (string.IsNullOrWhiteSpace(s.GameProcessName) ? "StarCitizen" : s.GameProcessName.Trim()),
 			["gameFolder"] = s.GameFolder ?? "",
 			["scanLogsWhenGameCloses"] = s.ScanLogsWhenGameCloses,
+			["repLiveLogTracking"] = s.RepLiveLogTracking,
+			["repSaveOcrDebugCrops"] = s.RepSaveOcrDebugCrops,
 			["logHandle"] = s.LogHandle ?? "",
 			["uiFont"] = s.UiFont ?? "",
 			["uiTextScale"] = Math.Max(85, Math.Min(150, s.UiTextScale)),

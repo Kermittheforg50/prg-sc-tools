@@ -86,7 +86,7 @@ public static class SuggestHaulRuns
 		string newLine = Environment.NewLine;
 		StringBuilder stringBuilder = new StringBuilder();
 		stringBuilder.Append("{").Append(newLine).Append("  \"_help\": ")
-			.Append(Q("Saved / paused Suggest a haul runs (SC Tools 3.0.3). Stored in my-settings so they survive restarts and updates."))
+			.Append(Q("Saved / paused Suggest a haul runs (SC Tools 3.1.2). Stored in my-settings so they survive restarts and updates."))
 			.Append(",")
 			.Append(newLine);
 		stringBuilder.Append("  \"runs\": [");

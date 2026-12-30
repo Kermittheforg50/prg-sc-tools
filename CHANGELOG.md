@@ -1,5 +1,55 @@
 # Changelog
 
+## 3.1.2 — 5.0 Data Refresh, Faction OCR Fix, 5.0 Game.log Tracker & Mission Links (2026-12-29)
+
+### Data (Alpha 5.0.0-LIVE.13486822)
+- **Blueprints / recipes:** `recipes-snapshot.json` refreshed from the Star Citizen Wiki API to 5.0.0-LIVE.13486822: 1,627 → 1,713 recipes (86 added, including the Model-K2 rifles and battery, Stalwart, Okunis, Sabir, OptiMax, Verdict and Hellion sets). Every contract that can drop a blueprint is now listed (previously only the first 6). Metamaterial Test #188 is still missing because of how the Wiki API formats its choice group.
+- **Quality / materials:** `quality-snapshot.json` refreshed to 5.0: 1,556 → 1,597 entries.
+- **Wikelo:** `wikelo-snapshot.json` 69 → 74 trades and `wikelo-items.json` 101 → 103 items, both now 5.0.
+- **Rep contracts:** `rep-contracts.json` rebuilt from the 5.0 Wiki API (1,270 contracts, 53 tracks, Nyx I Guild Hall boards included) and now stores each contract's blueprint pool.
+- **Loadout planner:** refreshed from the 5.0 Wiki API; stock flight blades filled in on several ships and the Meteor's stock main cannons now match the API (Echion Repeater).
+- **Ships, ship loadouts:** already 5.0; re-checked against the Wiki API, no content changes.
+- **UEX prices:** commodity, trade and ship prices refreshed from the UEX API on 2026-12-29.
+- **Not refreshed:** `loaner-matrix.json` (RSI Knowledge Base, hand-typed, still labeled 4.10.3), `hangar-comes-with.json` and `wikelo-item-sources.json` (hand-checked lists) are unchanged.
+- **Auto-updater downgrade protection:** startup data checks now compare game version and manifest date before pulling any file, so older data on GitHub will never overwrite newer local 5.0 data.
+- **Consistent tab reloads:** after a live data reload, all tabs (including Blueprints recipes, wishlist, pins, owned, Wikelo, Hangar fleet, Hauling, and Rep) refresh together and stay in sync.
+
+### Faction Name OCR
+- Fixed a broken tab-escape typo in the Windows PowerShell OCR script that stopped OCR from running, and added an automated PowerShell syntax + smoke test so script typos can't slip through again.
+- The Delphi scanner tries 9 versions of the faction header crop (2x black-on-white, native grayscale, inverted, taller, 0.75x, 0.5x, 2x inverted, wider, and tighter) and uses the first match.
+- Replaced the oversized error popup with a normal-sized Assign Faction dialog that shows a short summary line and tucks the raw OCR text and errors into a collapsible, scrollable **Details** box.
+- Batch-level OCR engine or script errors now warn once per scan batch instead of repeating on every screenshot, and the full error is always written to the scan log.
+- New **Save OCR debug crops** checkbox saves every crop and an `ocr-results.txt` under `logs/ocr-debug`.
+
+### Game.log Tracker (Updated for 5.0 Logs)
+- Uses `<EndMission> ... CompletionType[Complete]` as the primary completion signal, and recognizes 5.0's bare-title completion notifications when confirmed by `<EndMission>` or `<MissionEnded>` for the same mission ID.
+- Normalizes logged and stored titles (strips `<EM4>` reward tags, non-breaking spaces, and extra whitespace), adds anchored placeholder matching for `[TargetName]` / `[Location]` contracts, and adds regional/rank suffix aliases for certifications.
+- Remembers `Contract Shared:` titles as a fallback, stops marking a mission ID as processed after a failed match, eliminates wrong haul/distress substring matches, and reads the entire current session at startup instead of only the last 4 MiB.
+- Read errors are shown instead of ignored, and the status line shows the watched `Game.log` path, last line read, and completion count.
+
+### Missions, Blueprints & Search
+- **Blueprints → Rep Missions:** clicking an amber contract under a blueprint (in both **Recipes** and **Wishlist**) opens **Rep → Missions** and selects that contract. When several factions share the same title, the contract whose blueprint pool contains that blueprint is picked first.
+- **aUEC Payout column** in Rep → Missions, shown as a range (for example `45,000–52,000 aUEC`), a single value when min and max are the same, and `—` when unknown. Click the header to sort; unknown payouts stay at the bottom.
+- **Mission details** now list the aUEC payout and the contract's blueprint pool (every blueprint it can drop, with the drop chance when it is below 100%).
+- **Search ranking:** hyphen/space/no-separator normalization in autocomplete and fuzzy search now ranks exact token matches (like searching `k-2` for `Model-K2`) above unrelated partial matches (like `G-2` helmets).
+
+## 3.1.1 — Mission Details Panel, Ultrawide Delphi Scanner & Multi-Track Factions (2026-12-29)
+
+### Rep Tab Upgrades
+- **Collapsible Mission Info Panel + SCMDB Link:** Clicking any row in **Rep → Missions** now opens a collapsible details panel at the bottom of the virtualized grid (keeping the fast virtualized list and sortable headers intact). View full mission details — faction, giver, mission type, board tab, ship class, aUEC pay range, legality/combat/solo badges, time limit, cooldown, location, rep rewards, unlock status, chain/cargo notes, and full mission description — plus a one-click **Open on SCMDB** button and a **Show Details / Hide Details** toggle.
+- **Ultrawide (3440×1440) & Borderless Delphi Scanner:** Replaced fixed row-band tile detection with a border-component detector that automatically adapts to the ~2% vertical shift on 21:9 ultrawide displays while keeping 16:9 calibration intact (35/35 training screenshots detected across 16:9 and 3440×1440, including Vaughn). Added detection for borderless **maxed-out** tracks (e.g., Covalex Hauling), **unstarted** tracks (e.g., Headhunters), and **3-tile** layouts (e.g., Wikelo Emporium), while rejecting non-Delphi screenshots.
+- **Multi-Track Factions & Sub-Header OCR:** Added separate Standing tracks for multi-track factions (**Covalex (Standing)**, **Ling Family Hauling (Standing)**, and **Eckhart Security (Standing)** — 53 tracks total across the catalog). The Delphi screenshot scanner now reads both the faction title and the track sub-header (`STANDING`, `HAULING`, `SECURITY`, `BOUNTY HUNTING`, `BARTER & TRADE`) to save each screenshot to the right track automatically.
+
+## 3.1.0 — Rep & Contracts Tab (2026-12-28)
+
+### New: Rep Tab
+- **Standing (Input) — mobiGlas Delphi screenshot scanner:** Take a screenshot of each faction's mobiGlas Delphi REP page in Star Citizen, then bring it into SC Tools with **Scan Folder**, **Scan File(s)**, drag-and-drop, or **Paste (Ctrl+V)**. Windows built-in OCR reads the faction header, and calibrated mint-green detection finds the active rank tile (the tile outlined in mint green) and measures how far its progress bar is filled, so your rank and progress are recorded automatically. Manual rank dropdown + % slider and **Reset All Standing** are available too. New installs start base-zero with no saved standing.
+- **Star Citizen Wiki API 5.0 catalog:** Bundled `data/rep-contracts.json` is built from the public Star Citizen Wiki API (Alpha 5.0.0-LIVE) and covers **50 factions and guilds** (including the Mercenary Guild, Interstellar Transport Guild, United Resource Workers, Academy of Science, and Imperial Sports Federation) and **1,270 contracts**, with dual-rep payouts and unlock standings. Story chains with no listed rep gain are included as +0 rep so they can be browsed and logged: Jorrit Dossier / Onyx Facility / Project Hyperion (Hockrow Agency), Gilly's Combat Gauntlet, the InterSec Vanduul chain, classic named-NPC stories (Covalex personal deliveries, Constantine Hurston, Miles Eckhart, Wallace Klim, Clovus Darneely, Ruto / Ghost Hollow, 890 Jump, Security Post Kareah, Reclaimer Breach & Steal), plus the permanent Hathor PAF / OLP contracts and Shubin QV Breaker Station Mining Rights. Temporary events, Wikelo barter trades, and racing tracks are left out.
+- **Missions — virtualized, sortable browser:** A fast virtual grid lists every contract without slowing down or running out of window handles. Filter by faction/guild, board tab (Local / Regional / Global / Intra-System), ship size, unlocked status, and dual-rep, or search by title, faction, or guild. **Click any column header to sort** (Contract, Faction / Guild, Rep Gain, Unlock, Board / Type); click again to reverse, and the active column shows a ▲ / ▼ arrow. After a header sort, the list returns to the top. Hover a row to see its full contract, rep gain, unlock, and location text. Log a completion with the row's **+1 Run** button or **+1 Run (selected)**.
+- **Planner:** Multi-faction unlock goal presets, starting with **Unlock MISC Pelican — Tools Stolen from Teach's** (Small-Ship Red Wind and Large-Ship Covalex routes), plus custom single-faction target rank planning from your current standing.
+- **Game.log auto-tracking:** Optional **Live Game.log Tracking** reads Star Citizen's `Game.log` in read-only mode and logs contract completions automatically, matching the longest, most specific contract title.
+- **Alpha 5.0.0-LIVE Data:** Bundled with the refreshed 5.0.0 ships, loadouts, and UEX prices.
+
 ## 3.0.3 — Body Temp HUD, Loadout Planner Upgrade, Persistent Logs, Safer Updates (2026-12-24)
 - **NO AIR subtitle fixed:** The center-screen **NO AIR** alert now always says **CHECK YOUR HELMET**. The spicy **DUMBASS** line stays only on **HELMET OFF** when oxygen is dropping and the profanity filter is off.
 - **Body Temp pill + alerts:** On-foot HUD shows **ATMO** and **BODY** temperature pills. Center-screen **HYPERTHERMIA IMMINENT / GO FIND A POOL** and **HYPOTHERMIA IMMINENT / GO FIND A FIREPLACE** fire in danger territory, with no spicy insults. Demo Mode walks through both.

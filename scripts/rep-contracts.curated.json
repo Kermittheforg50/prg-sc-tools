@@ -1,0 +1,1205 @@
+{
+  "schemaVersion": 1,
+  "gameVersion": "5.0.0-LIVE",
+  "updated": "2026-12-28",
+  "ladders": {
+    "standing_7": [
+      "Applicant",
+      "Jr. Contractor",
+      "Contractor",
+      "Sr. Contractor",
+      "Veteran Contractor",
+      "Head Contractor",
+      "Elite Contractor"
+    ],
+    "hauling_8": [
+      "Not Eligible",
+      "Trainee",
+      "Rookie",
+      "Junior",
+      "Member",
+      "Experienced",
+      "Senior",
+      "Master"
+    ],
+    "bounty_bhg_8": [
+      "Not Eligible",
+      "Applicant",
+      "Probationary Guild Member",
+      "Junior Guild Member",
+      "Guild Member",
+      "Senior Guild Member",
+      "Veteran Guild Member",
+      "Guild Steward"
+    ],
+    "bounty_northrock_8": [
+      "Not Eligible",
+      "Applicant",
+      "Tracker Trainee",
+      "Associate Tracker",
+      "Tracker",
+      "Advanced Tracker",
+      "Senior Tracker",
+      "Master Tracker"
+    ],
+    "security_eckhart_8": [
+      "Not Eligible",
+      "Applicant",
+      "Security Trainee",
+      "Jr. Security Contractor",
+      "Security Contractor",
+      "Sr. Security Contractor",
+      "Lead Security Contractor",
+      "Elite Security Contractor"
+    ],
+    "prestige_recco_6": [
+      "Prospective Associate",
+      "Associate",
+      "Trusted Associate",
+      "Prestige 1 (Drake Golem)",
+      "Prestige 2 (MISC Prospector)",
+      "Prestige 3 (Argo Mole)"
+    ]
+  },
+  "factions": [
+    {
+      "id": "hockrow-agency",
+      "name": "Hockrow Agency",
+      "ocrAliases": [
+        "HOCKROW AGENCY",
+        "HOCKROW"
+      ],
+      "category": "Standing",
+      "ladder": "standing_7",
+      "thresholdsVerified": true,
+      "thresholdNote": "Verified Alpha 5.0 thresholds",
+      "rankThresholds": [
+        0,
+        350,
+        750,
+        1650,
+        4800,
+        10250,
+        18000
+      ],
+      "track": "Standing"
+    },
+    {
+      "id": "mercenary-guild",
+      "name": "Mercenary Guild",
+      "ocrAliases": [
+        "MERCENARY GUILD",
+        "MERCENARY"
+      ],
+      "category": "Guild",
+      "ladder": "standing_7",
+      "thresholdsVerified": true,
+      "thresholdNote": "Verified Alpha 5.0 guild thresholds",
+      "rankThresholds": [
+        0,
+        650,
+        1550,
+        2600,
+        3750,
+        5050,
+        7500
+      ],
+      "track": "Guild"
+    },
+    {
+      "id": "interstellar-transport-guild",
+      "name": "Interstellar Transport Guild",
+      "ocrAliases": [
+        "INTERSTELLAR TRANSPORT GUILD",
+        "TRANSPORT GUILD",
+        "INTERSTELLAR TRANSPORT"
+      ],
+      "category": "Guild",
+      "ladder": "standing_7",
+      "thresholdsVerified": true,
+      "thresholdNote": "Verified Alpha 5.0 guild thresholds",
+      "rankThresholds": [
+        0,
+        650,
+        1550,
+        2600,
+        3750,
+        5050,
+        7500
+      ],
+      "track": "Guild"
+    },
+    {
+      "id": "red-wind-linehaul",
+      "name": "Red Wind Linehaul",
+      "ocrAliases": [
+        "RED WIND LINEHAUL",
+        "RED WIND"
+      ],
+      "category": "Hauling",
+      "ladder": "standing_7",
+      "thresholdsVerified": true,
+      "thresholdNote": "Verified Alpha 5.0 thresholds",
+      "rankThresholds": [
+        0,
+        350,
+        750,
+        1650,
+        4800,
+        10250,
+        18000
+      ],
+      "track": "Standing"
+    },
+    {
+      "id": "covalex",
+      "name": "Covalex (Hauling)",
+      "ocrAliases": [
+        "COVALEX",
+        "COVALEX SHIPPING",
+        "COVALEX INDEPENDENT CONTRACTORS"
+      ],
+      "category": "Hauling",
+      "ladder": "hauling_8",
+      "thresholdsVerified": false,
+      "thresholdNote": "Estimated standard hauling thresholds",
+      "rankThresholds": [
+        0,
+        0,
+        500,
+        1500,
+        3500,
+        7500,
+        15000,
+        30000
+      ],
+      "track": "Hauling"
+    },
+    {
+      "id": "covalex-standing",
+      "name": "Covalex (Standing)",
+      "track": "Standing",
+      "ocrAliases": [
+        "COVALEX",
+        "COVALEX STANDING"
+      ],
+      "category": "Standing",
+      "ladder": "standing_7",
+      "thresholdsVerified": false,
+      "thresholdNote": "Delphi Standing track (separate from Covalex Hauling track); standard Standing ladder",
+      "rankThresholds": [
+        0,
+        350,
+        750,
+        1650,
+        4800,
+        10250,
+        18000
+      ]
+    },
+    {
+      "id": "ling-family-hauling",
+      "name": "Ling Family Hauling (Hauling)",
+      "ocrAliases": [
+        "LING FAMILY HAULING",
+        "LING FAMILY"
+      ],
+      "category": "Hauling",
+      "ladder": "hauling_8",
+      "thresholdsVerified": false,
+      "thresholdNote": "Estimated standard hauling thresholds",
+      "rankThresholds": [
+        0,
+        0,
+        500,
+        1500,
+        3500,
+        7500,
+        15000,
+        30000
+      ],
+      "track": "Hauling"
+    },
+    {
+      "id": "ling-family-standing",
+      "name": "Ling Family Hauling (Standing)",
+      "track": "Standing",
+      "ocrAliases": [
+        "LING FAMILY HAULING",
+        "LING FAMILY",
+        "LING FAMILY STANDING"
+      ],
+      "category": "Standing",
+      "ladder": "standing_7",
+      "thresholdsVerified": false,
+      "thresholdNote": "Delphi Standing track (separate from Ling Family Hauling track); standard Standing ladder",
+      "rankThresholds": [
+        0,
+        350,
+        750,
+        1650,
+        4800,
+        10250,
+        18000
+      ]
+    },
+    {
+      "id": "bounty-hunters-guild",
+      "name": "Bounty Hunters Guild",
+      "ocrAliases": [
+        "BOUNTY HUNTERS GUILD",
+        "BOUNTY HUNTERS"
+      ],
+      "category": "Bounty Hunting",
+      "ladder": "bounty_bhg_8",
+      "thresholdsVerified": false,
+      "thresholdNote": "Estimated standard bounty thresholds",
+      "rankThresholds": [
+        0,
+        0,
+        500,
+        1500,
+        3500,
+        7500,
+        15000,
+        30000
+      ],
+      "track": "Bounty Hunting"
+    },
+    {
+      "id": "northrock-service-group",
+      "name": "Northrock Service Group",
+      "ocrAliases": [
+        "NORTHROCK SERVICE GROUP",
+        "NORTHROCK"
+      ],
+      "category": "Bounty Hunting",
+      "ladder": "bounty_northrock_8",
+      "thresholdsVerified": false,
+      "thresholdNote": "Estimated standard bounty thresholds",
+      "rankThresholds": [
+        0,
+        0,
+        500,
+        1500,
+        3500,
+        7500,
+        15000,
+        30000
+      ],
+      "track": "Bounty Hunting"
+    },
+    {
+      "id": "eckhart-security",
+      "name": "Eckhart Security (Security)",
+      "ocrAliases": [
+        "ECKHART SECURITY",
+        "ECKHART"
+      ],
+      "category": "Security",
+      "ladder": "security_eckhart_8",
+      "thresholdsVerified": false,
+      "thresholdNote": "Estimated standard security thresholds",
+      "rankThresholds": [
+        0,
+        0,
+        500,
+        1500,
+        3500,
+        7500,
+        15000,
+        30000
+      ],
+      "track": "Security"
+    },
+    {
+      "id": "eckhart-security-standing",
+      "name": "Eckhart Security (Standing)",
+      "track": "Standing",
+      "ocrAliases": [
+        "ECKHART SECURITY",
+        "ECKHART",
+        "ECKHART STANDING"
+      ],
+      "category": "Standing",
+      "ladder": "standing_7",
+      "thresholdsVerified": false,
+      "thresholdNote": "Delphi Standing track (separate from Eckhart Security track); standard Standing ladder",
+      "rankThresholds": [
+        0,
+        350,
+        750,
+        1650,
+        4800,
+        10250,
+        18000
+      ]
+    },
+    {
+      "id": "adagio-holdings",
+      "name": "Adagio Holdings",
+      "ocrAliases": [
+        "ADAGIO HOLDINGS",
+        "ADAGIO"
+      ],
+      "category": "Standing",
+      "ladder": "standing_7",
+      "thresholdsVerified": false,
+      "thresholdNote": "Estimated standard standing thresholds",
+      "rankThresholds": [
+        0,
+        350,
+        750,
+        1650,
+        4800,
+        10250,
+        18000
+      ],
+      "track": "Standing"
+    },
+    {
+      "id": "citizens-for-prosperity",
+      "name": "Citizens for Prosperity",
+      "ocrAliases": [
+        "CITIZENS FOR PROSPERITY",
+        "CITIZENS PROSPERITY"
+      ],
+      "category": "Standing",
+      "ladder": "standing_7",
+      "thresholdsVerified": false,
+      "thresholdNote": "Estimated standard standing thresholds",
+      "rankThresholds": [
+        0,
+        350,
+        750,
+        1650,
+        4800,
+        10250,
+        18000
+      ],
+      "track": "Standing"
+    },
+    {
+      "id": "headhunters",
+      "name": "Headhunters",
+      "ocrAliases": [
+        "HEADHUNTERS",
+        "HEAD HUNTERS"
+      ],
+      "category": "Standing",
+      "ladder": "standing_7",
+      "thresholdsVerified": false,
+      "thresholdNote": "Estimated standard standing thresholds",
+      "rankThresholds": [
+        0,
+        350,
+        750,
+        1650,
+        4800,
+        10250,
+        18000
+      ],
+      "track": "Standing"
+    },
+    {
+      "id": "intersec-defense-solutions",
+      "name": "Intersec Defense Solutions",
+      "ocrAliases": [
+        "INTERSEC DEFENSE SOLUTIONS",
+        "INTERSEC"
+      ],
+      "category": "Standing",
+      "ladder": "standing_7",
+      "thresholdsVerified": false,
+      "thresholdNote": "Estimated standard standing thresholds",
+      "rankThresholds": [
+        0,
+        350,
+        750,
+        1650,
+        4800,
+        10250,
+        18000
+      ],
+      "track": "Standing"
+    },
+    {
+      "id": "shubin-interstellar",
+      "name": "Shubin Interstellar",
+      "ocrAliases": [
+        "SHUBIN INTERSTELLAR",
+        "SHUBIN"
+      ],
+      "category": "Standing",
+      "ladder": "standing_7",
+      "thresholdsVerified": false,
+      "thresholdNote": "Estimated standard standing thresholds",
+      "rankThresholds": [
+        0,
+        350,
+        750,
+        1650,
+        4800,
+        10250,
+        18000
+      ],
+      "track": "Standing"
+    },
+    {
+      "id": "united-wayfarers-club",
+      "name": "United Wayfarers Club",
+      "ocrAliases": [
+        "UNITED WAYFARERS CLUB",
+        "UNITED WAYFARERS",
+        "WAYFARERS"
+      ],
+      "category": "Standing",
+      "ladder": "standing_7",
+      "thresholdsVerified": false,
+      "thresholdNote": "Estimated standard standing thresholds",
+      "rankThresholds": [
+        0,
+        350,
+        750,
+        1650,
+        4800,
+        10250,
+        18000
+      ],
+      "track": "Standing"
+    },
+    {
+      "id": "vaughn",
+      "name": "Vaughn",
+      "ocrAliases": [
+        "VAUGHN"
+      ],
+      "category": "Standing",
+      "ladder": "standing_7",
+      "thresholdsVerified": false,
+      "thresholdNote": "Estimated standard standing thresholds",
+      "rankThresholds": [
+        0,
+        350,
+        750,
+        1650,
+        4800,
+        10250,
+        18000
+      ],
+      "track": "Standing"
+    },
+    {
+      "id": "recco-battaglia",
+      "name": "Recco Battaglia",
+      "ocrAliases": [
+        "RECCO BATTAGLIA",
+        "RECCO"
+      ],
+      "category": "Standing",
+      "ladder": "prestige_recco_6",
+      "thresholdsVerified": false,
+      "thresholdNote": "Estimated prestige thresholds",
+      "rankThresholds": [
+        0,
+        500,
+        1500,
+        3500,
+        7500,
+        15000
+      ],
+      "track": "Prestige"
+    }
+  ],
+  "contracts": [
+    {
+      "id": "hockrow-stolen-item-recovery",
+      "name": "Stolen Item Recovery",
+      "boardFactionId": "mercenary-guild",
+      "boardTab": "Regional",
+      "location": "Nyx I Guild Hall — Mercenary Guild Career Board",
+      "shipClass": "Small",
+      "cargoNote": "Hand-carry / small box",
+      "warning": "",
+      "unlockFactionId": "mercenary-guild",
+      "unlockMinRep": 0,
+      "unlockRankName": "Applicant",
+      "repeatable": true,
+      "rewards": [
+        {
+          "factionId": "mercenary-guild",
+          "rep": 150
+        },
+        {
+          "factionId": "hockrow-agency",
+          "rep": 175
+        }
+      ],
+      "logPatterns": [
+        "Stolen Item Recovery"
+      ]
+    },
+    {
+      "id": "hockrow-return-stolen-goods",
+      "name": "Return Stolen Goods to Owner",
+      "boardFactionId": "mercenary-guild",
+      "boardTab": "Regional",
+      "location": "Nyx I Guild Hall — Mercenary Guild Career Board",
+      "shipClass": "Small",
+      "cargoNote": "Hand-carry / small box (swap for Stolen Item Recovery)",
+      "warning": "",
+      "unlockFactionId": "mercenary-guild",
+      "unlockMinRep": 0,
+      "unlockRankName": "Applicant",
+      "repeatable": true,
+      "rewards": [
+        {
+          "factionId": "mercenary-guild",
+          "rep": 150
+        },
+        {
+          "factionId": "hockrow-agency",
+          "rep": 175
+        }
+      ],
+      "logPatterns": [
+        "Return Stolen Goods to Owner"
+      ]
+    },
+    {
+      "id": "hockrow-retrieve-ransomed-goods",
+      "name": "Retrieve Ransomed Goods",
+      "boardFactionId": "mercenary-guild",
+      "boardTab": "Global",
+      "location": "Nyx I Guild Hall — Mercenary Guild Career Board",
+      "shipClass": "Small",
+      "cargoNote": "FPS recovery — strong dual-rep payout",
+      "warning": "",
+      "unlockFactionId": "mercenary-guild",
+      "unlockMinRep": 1550,
+      "unlockRankName": "Contractor",
+      "repeatable": true,
+      "rewards": [
+        {
+          "factionId": "mercenary-guild",
+          "rep": 200
+        },
+        {
+          "factionId": "hockrow-agency",
+          "rep": 400
+        }
+      ],
+      "logPatterns": [
+        "Retrieve Ransomed Goods"
+      ]
+    },
+    {
+      "id": "hockrow-high-value-data",
+      "name": "High Value Data Acquisition",
+      "boardFactionId": "mercenary-guild",
+      "boardTab": "Global",
+      "location": "Nyx I Guild Hall — Mercenary Guild Career Board",
+      "shipClass": "Small",
+      "cargoNote": "FPS data heist (swap for Retrieve Ransomed Goods)",
+      "warning": "",
+      "unlockFactionId": "mercenary-guild",
+      "unlockMinRep": 2600,
+      "unlockRankName": "Sr. Contractor",
+      "repeatable": true,
+      "rewards": [
+        {
+          "factionId": "mercenary-guild",
+          "rep": 200
+        },
+        {
+          "factionId": "hockrow-agency",
+          "rep": 400
+        }
+      ],
+      "logPatterns": [
+        "High Value Data Acquisition"
+      ]
+    },
+    {
+      "id": "hockrow-install-server-killer",
+      "name": "Install Server Killer",
+      "boardFactionId": "mercenary-guild",
+      "boardTab": "Global",
+      "location": "Nyx I Guild Hall — Mercenary Guild Career Board",
+      "shipClass": "Small",
+      "cargoNote": "FPS sabotage",
+      "warning": "",
+      "unlockFactionId": "mercenary-guild",
+      "unlockMinRep": 2600,
+      "unlockRankName": "Sr. Contractor",
+      "repeatable": true,
+      "rewards": [
+        {
+          "factionId": "mercenary-guild",
+          "rep": 200
+        },
+        {
+          "factionId": "hockrow-agency",
+          "rep": 400
+        }
+      ],
+      "logPatterns": [
+        "Install Server Killer"
+      ]
+    },
+    {
+      "id": "hockrow-generator-strike",
+      "name": "Generator Strike",
+      "boardFactionId": "mercenary-guild",
+      "boardTab": "Global",
+      "location": "Nyx I Guild Hall — Mercenary Guild Career Board",
+      "shipClass": "Small",
+      "cargoNote": "FPS / ship strike",
+      "warning": "",
+      "unlockFactionId": "mercenary-guild",
+      "unlockMinRep": 2600,
+      "unlockRankName": "Sr. Contractor",
+      "repeatable": true,
+      "rewards": [
+        {
+          "factionId": "mercenary-guild",
+          "rep": 200
+        },
+        {
+          "factionId": "hockrow-agency",
+          "rep": 400
+        }
+      ],
+      "logPatterns": [
+        "Generator Strike"
+      ]
+    },
+    {
+      "id": "hockrow-shadow-server-virus",
+      "name": "Shadow Server Virus Upload",
+      "boardFactionId": "mercenary-guild",
+      "boardTab": "Global",
+      "location": "Nyx I Guild Hall — Mercenary Guild Career Board",
+      "shipClass": "Small",
+      "cargoNote": "Best end-tier Mercenary + Hockrow dual-rep job",
+      "warning": "",
+      "unlockFactionId": "mercenary-guild",
+      "unlockMinRep": 3750,
+      "unlockRankName": "Veteran Contractor",
+      "repeatable": true,
+      "rewards": [
+        {
+          "factionId": "mercenary-guild",
+          "rep": 400
+        },
+        {
+          "factionId": "hockrow-agency",
+          "rep": 400
+        }
+      ],
+      "logPatterns": [
+        "Shadow Server Virus Upload"
+      ]
+    },
+    {
+      "id": "hockrow-recover-high-value-global",
+      "name": "Recover High-Value Item (Global)",
+      "boardFactionId": "mercenary-guild",
+      "boardTab": "Global",
+      "location": "Nyx I Guild Hall — Mercenary Guild Career Board",
+      "shipClass": "Small",
+      "cargoNote": "Alternate +400/+400 end-tier job",
+      "warning": "Must be on the GLOBAL tab — the LOCAL tab has a duplicate with the same name that pays far less rep.",
+      "unlockFactionId": "mercenary-guild",
+      "unlockMinRep": 3750,
+      "unlockRankName": "Veteran Contractor",
+      "repeatable": true,
+      "rewards": [
+        {
+          "factionId": "mercenary-guild",
+          "rep": 400
+        },
+        {
+          "factionId": "hockrow-agency",
+          "rep": 400
+        }
+      ],
+      "logPatterns": [
+        "Recover High-Value Item"
+      ]
+    },
+    {
+      "id": "hockrow-tools-stolen-teachs",
+      "name": "Tools Stolen from Teach's",
+      "boardFactionId": "mercenary-guild",
+      "boardTab": "Intra-System",
+      "location": "Nyx I Guild Hall — Mercenary Guild → Hockrow Agency → Intra-System",
+      "shipClass": "Any",
+      "cargoNote": "Solo only (cannot be shared). Unlocks MISC Pelican delivered to primary residence!",
+      "warning": "Requires Hockrow Rank 4 (4,800), Mercenary Guild Rank 5 (5,050), and Transport Guild Rank 5 (5,050). Does not appear in mobiGlas.",
+      "unlockFactionId": "hockrow-agency",
+      "unlockMinRep": 4800,
+      "unlockRankName": "Veteran Contractor + Guilds Rank 5",
+      "repeatable": false,
+      "rewards": [
+        {
+          "factionId": "hockrow-agency",
+          "rep": 250
+        },
+        {
+          "factionId": "mercenary-guild",
+          "rep": 250
+        }
+      ],
+      "logPatterns": [
+        "Tools Stolen from Teach"
+      ]
+    },
+    {
+      "id": "redwind-return-missing-box",
+      "name": "Return Missing Box",
+      "boardFactionId": "interstellar-transport-guild",
+      "boardTab": "Regional",
+      "location": "Nyx I Guild Hall — Interstellar Transport Guild Career Board",
+      "shipClass": "Small",
+      "cargoNote": "1 small box — any ship",
+      "warning": "",
+      "unlockFactionId": "interstellar-transport-guild",
+      "unlockMinRep": 0,
+      "unlockRankName": "Applicant",
+      "repeatable": true,
+      "rewards": [
+        {
+          "factionId": "interstellar-transport-guild",
+          "rep": 150
+        },
+        {
+          "factionId": "red-wind-linehaul",
+          "rep": 175
+        }
+      ],
+      "logPatterns": [
+        "Return Missing Box"
+      ]
+    },
+    {
+      "id": "redwind-lost-shipment-recovery",
+      "name": "Lost Shipment Recovery",
+      "boardFactionId": "interstellar-transport-guild",
+      "boardTab": "Regional",
+      "location": "Nyx I Guild Hall — Interstellar Transport Guild Career Board",
+      "shipClass": "Small",
+      "cargoNote": "3 small boxes — fast small-ship grind to Rank 5",
+      "warning": "",
+      "unlockFactionId": "interstellar-transport-guild",
+      "unlockMinRep": 1550,
+      "unlockRankName": "Contractor",
+      "repeatable": true,
+      "rewards": [
+        {
+          "factionId": "interstellar-transport-guild",
+          "rep": 200
+        },
+        {
+          "factionId": "red-wind-linehaul",
+          "rep": 400
+        }
+      ],
+      "logPatterns": [
+        "Lost Shipment Recovery"
+      ]
+    },
+    {
+      "id": "covalex-opportunity-hauler",
+      "name": "Opportunity for Independent Cargo Hauler",
+      "boardFactionId": "interstellar-transport-guild",
+      "boardTab": "Intra-System",
+      "location": "Nyx I Guild Hall — Interstellar Transport Guild Career Board",
+      "shipClass": "Small",
+      "cargoNote": "6 SCU intro contract — unlocks Large Supply Hauls",
+      "warning": "",
+      "unlockFactionId": "interstellar-transport-guild",
+      "unlockMinRep": 0,
+      "unlockRankName": "Applicant",
+      "repeatable": false,
+      "rewards": [
+        {
+          "factionId": "interstellar-transport-guild",
+          "rep": 50
+        },
+        {
+          "factionId": "covalex",
+          "rep": 100
+        }
+      ],
+      "logPatterns": [
+        "Opportunity for Independent Cargo Hauler"
+      ]
+    },
+    {
+      "id": "covalex-large-supply-hauls",
+      "name": "Large Supply Hauls",
+      "boardFactionId": "interstellar-transport-guild",
+      "boardTab": "Intra-System",
+      "location": "Nyx I Guild Hall — Interstellar Transport Guild Career Board",
+      "shipClass": "Large",
+      "cargoNote": "380–465 SCU (C2 Hercules / Caterpillar / Hull C)",
+      "warning": "",
+      "unlockFactionId": "interstellar-transport-guild",
+      "unlockMinRep": 50,
+      "unlockRankName": "Applicant (after intro haul)",
+      "repeatable": true,
+      "rewards": [
+        {
+          "factionId": "interstellar-transport-guild",
+          "rep": 200
+        },
+        {
+          "factionId": "covalex",
+          "rep": 400
+        }
+      ],
+      "logPatterns": [
+        "Large Supply Haul"
+      ]
+    },
+    {
+      "id": "covalex-large-multi-pickup-construction",
+      "name": "Large Multi-Pickup Construction Run",
+      "boardFactionId": "interstellar-transport-guild",
+      "boardTab": "Global",
+      "location": "Nyx I Guild Hall — Interstellar Transport Guild Career Board",
+      "shipClass": "Large",
+      "cargoNote": "435 SCU multi-stop haul (C2 / Caterpillar)",
+      "warning": "",
+      "unlockFactionId": "interstellar-transport-guild",
+      "unlockMinRep": 2600,
+      "unlockRankName": "Sr. Contractor",
+      "repeatable": true,
+      "rewards": [
+        {
+          "factionId": "interstellar-transport-guild",
+          "rep": 250
+        },
+        {
+          "factionId": "covalex",
+          "rep": 425
+        }
+      ],
+      "logPatterns": [
+        "Large Multi-Pickup Construction Run"
+      ]
+    },
+    {
+      "id": "covalex-rookie-direct-haul",
+      "name": "Rookie Direct Planetary Haul",
+      "boardFactionId": "covalex",
+      "boardTab": "Local",
+      "location": "mobiGlas — Hauling (Covalex)",
+      "shipClass": "Small",
+      "cargoNote": "8–16 SCU — Trainee/Rookie tier",
+      "warning": "",
+      "unlockFactionId": "covalex",
+      "unlockMinRep": 0,
+      "unlockRankName": "Trainee",
+      "repeatable": true,
+      "rewards": [
+        {
+          "factionId": "covalex",
+          "rep": 150
+        }
+      ],
+      "logPatterns": [
+        "Direct Planetary Haul"
+      ]
+    },
+    {
+      "id": "covalex-junior-medium-haul",
+      "name": "Junior Medium Cargo Haul",
+      "boardFactionId": "covalex",
+      "boardTab": "Regional",
+      "location": "mobiGlas — Hauling (Covalex)",
+      "shipClass": "Medium",
+      "cargoNote": "40–90 SCU — Junior/Member tier",
+      "warning": "",
+      "unlockFactionId": "covalex",
+      "unlockMinRep": 1500,
+      "unlockRankName": "Junior",
+      "repeatable": true,
+      "rewards": [
+        {
+          "factionId": "covalex",
+          "rep": 275
+        }
+      ],
+      "logPatterns": [
+        "Medium Cargo Haul"
+      ]
+    },
+    {
+      "id": "ling-family-local-haul",
+      "name": "Ling Family Local Delivery",
+      "boardFactionId": "ling-family-hauling",
+      "boardTab": "Local",
+      "location": "mobiGlas — Hauling (Ling Family)",
+      "shipClass": "Small",
+      "cargoNote": "10–24 SCU local freight",
+      "warning": "",
+      "unlockFactionId": "ling-family-hauling",
+      "unlockMinRep": 0,
+      "unlockRankName": "Trainee",
+      "repeatable": true,
+      "rewards": [
+        {
+          "factionId": "ling-family-hauling",
+          "rep": 175
+        }
+      ],
+      "logPatterns": [
+        "Ling Family"
+      ]
+    },
+    {
+      "id": "bhg-vlrt-bounty",
+      "name": "VLRT / LRT Bounty Target",
+      "boardFactionId": "bounty-hunters-guild",
+      "boardTab": "Local",
+      "location": "mobiGlas — Bounty Hunting (BHG)",
+      "shipClass": "Small",
+      "cargoNote": "Light fighter ship combat",
+      "warning": "",
+      "unlockFactionId": "bounty-hunters-guild",
+      "unlockMinRep": 0,
+      "unlockRankName": "Applicant",
+      "repeatable": true,
+      "rewards": [
+        {
+          "factionId": "bounty-hunters-guild",
+          "rep": 150
+        }
+      ],
+      "logPatterns": [
+        "VLRT",
+        "LRT"
+      ]
+    },
+    {
+      "id": "bhg-mrt-hrt-bounty",
+      "name": "MRT / HRT Bounty Target",
+      "boardFactionId": "bounty-hunters-guild",
+      "boardTab": "Regional",
+      "location": "mobiGlas — Bounty Hunting (BHG)",
+      "shipClass": "Medium",
+      "cargoNote": "Medium/heavy combat ship",
+      "warning": "",
+      "unlockFactionId": "bounty-hunters-guild",
+      "unlockMinRep": 1500,
+      "unlockRankName": "Junior Guild Member",
+      "repeatable": true,
+      "rewards": [
+        {
+          "factionId": "bounty-hunters-guild",
+          "rep": 300
+        }
+      ],
+      "logPatterns": [
+        "MRT",
+        "HRT"
+      ]
+    },
+    {
+      "id": "bhg-vhrt-ert-bounty",
+      "name": "VHRT / ERT Group Bounty",
+      "boardFactionId": "bounty-hunters-guild",
+      "boardTab": "Global",
+      "location": "mobiGlas — Bounty Hunting (BHG)",
+      "shipClass": "Large",
+      "cargoNote": "Heavy gunship / multi-crew recommended",
+      "warning": "",
+      "unlockFactionId": "bounty-hunters-guild",
+      "unlockMinRep": 3500,
+      "unlockRankName": "Guild Member",
+      "repeatable": true,
+      "rewards": [
+        {
+          "factionId": "bounty-hunters-guild",
+          "rep": 500
+        }
+      ],
+      "logPatterns": [
+        "VHRT",
+        "ERT"
+      ]
+    },
+    {
+      "id": "northrock-group-warrant",
+      "name": "Northrock Group Warrant",
+      "boardFactionId": "northrock-service-group",
+      "boardTab": "Regional",
+      "location": "mobiGlas — Bounty Hunting (Northrock)",
+      "shipClass": "Medium",
+      "cargoNote": "3-target bounty chain",
+      "warning": "",
+      "unlockFactionId": "northrock-service-group",
+      "unlockMinRep": 500,
+      "unlockRankName": "Tracker Trainee",
+      "repeatable": true,
+      "rewards": [
+        {
+          "factionId": "northrock-service-group",
+          "rep": 350
+        }
+      ],
+      "logPatterns": [
+        "Group Warrant"
+      ]
+    },
+    {
+      "id": "eckhart-security-patrol",
+      "name": "Eckhart Security Patrol / Arlington",
+      "boardFactionId": "eckhart-security",
+      "boardTab": "Regional",
+      "location": "mobiGlas — Mercenary (Eckhart Security)",
+      "shipClass": "Medium",
+      "cargoNote": "Ship combat security contract",
+      "warning": "",
+      "unlockFactionId": "eckhart-security",
+      "unlockMinRep": 0,
+      "unlockRankName": "Applicant",
+      "repeatable": true,
+      "rewards": [
+        {
+          "factionId": "eckhart-security",
+          "rep": 250
+        }
+      ],
+      "logPatterns": [
+        "Eckhart",
+        "Arlington"
+      ]
+    },
+    {
+      "id": "intersec-defense-bunker",
+      "name": "Intersec Defense Operations",
+      "boardFactionId": "intersec-defense-solutions",
+      "boardTab": "Regional",
+      "location": "mobiGlas — Mercenary (Intersec)",
+      "shipClass": "Small",
+      "cargoNote": "FPS facility defense / clear hostiles",
+      "warning": "",
+      "unlockFactionId": "intersec-defense-solutions",
+      "unlockMinRep": 0,
+      "unlockRankName": "Applicant",
+      "repeatable": true,
+      "rewards": [
+        {
+          "factionId": "intersec-defense-solutions",
+          "rep": 250
+        }
+      ],
+      "logPatterns": [
+        "Intersec"
+      ]
+    },
+    {
+      "id": "shubin-mining-support",
+      "name": "Shubin Interstellar Resource Support",
+      "boardFactionId": "shubin-interstellar",
+      "boardTab": "Regional",
+      "location": "mobiGlas — Industrial (Shubin)",
+      "shipClass": "Medium",
+      "cargoNote": "Mining / resource delivery",
+      "warning": "",
+      "unlockFactionId": "shubin-interstellar",
+      "unlockMinRep": 0,
+      "unlockRankName": "Applicant",
+      "repeatable": true,
+      "rewards": [
+        {
+          "factionId": "shubin-interstellar",
+          "rep": 250
+        }
+      ],
+      "logPatterns": [
+        "Shubin"
+      ]
+    },
+    {
+      "id": "recco-battaglia-mining",
+      "name": "Recco Battaglia Mining Contract",
+      "boardFactionId": "recco-battaglia",
+      "boardTab": "Regional",
+      "location": "Levski / Nyx — Recco Battaglia",
+      "shipClass": "Medium",
+      "cargoNote": "Mining prestige progression (Golem → Prospector → Mole)",
+      "warning": "",
+      "unlockFactionId": "recco-battaglia",
+      "unlockMinRep": 0,
+      "unlockRankName": "Prospective Associate",
+      "repeatable": true,
+      "rewards": [
+        {
+          "factionId": "recco-battaglia",
+          "rep": 250
+        }
+      ],
+      "logPatterns": [
+        "Recco Battaglia"
+      ]
+    }
+  ],
+  "goalPresets": [
+    {
+      "id": "misc-pelican",
+      "name": "Unlock MISC Pelican (Tools Stolen from Teach's)",
+      "description": "Hit all 3 ranks below, then accept the solo-only contract 'Tools Stolen from Teach's' on the Nyx I Mercenary Guild Career Board (Hockrow Agency → Intra-System). The MISC Pelican is delivered to your primary residence.",
+      "requirements": [
+        {
+          "factionId": "hockrow-agency",
+          "targetRankIndex": 4,
+          "targetRep": 4800,
+          "label": "Hockrow Agency — Rank 4 (Veteran Contractor)"
+        },
+        {
+          "factionId": "mercenary-guild",
+          "targetRankIndex": 5,
+          "targetRep": 5050,
+          "label": "Mercenary Guild — Rank 5 (Head Contractor)"
+        },
+        {
+          "factionId": "interstellar-transport-guild",
+          "targetRankIndex": 5,
+          "targetRep": 5050,
+          "label": "Interstellar Transport Guild — Rank 5 (Head Contractor)"
+        }
+      ],
+      "routes": [
+        {
+          "id": "small-ship",
+          "name": "Small Ship Route (Red Wind — 1–3 boxes)",
+          "description": "Easiest route: Hockrow/Mercenary dual-rep jobs + Red Wind small-box runs (no large hauler needed).",
+          "allowedContractIds": [
+            "hockrow-stolen-item-recovery",
+            "hockrow-retrieve-ransomed-goods",
+            "hockrow-shadow-server-virus",
+            "redwind-return-missing-box",
+            "redwind-lost-shipment-recovery"
+          ]
+        },
+        {
+          "id": "large-ship",
+          "name": "Large Cargo Ship Route (Covalex — 380–465 SCU)",
+          "description": "4 fewer transport trips if you have a C2 Hercules or Caterpillar (380–465 SCU).",
+          "allowedContractIds": [
+            "hockrow-stolen-item-recovery",
+            "hockrow-retrieve-ransomed-goods",
+            "hockrow-shadow-server-virus",
+            "covalex-opportunity-hauler",
+            "covalex-large-supply-hauls",
+            "covalex-large-multi-pickup-construction"
+          ]
+        }
+      ]
+    }
+  ]
+}
